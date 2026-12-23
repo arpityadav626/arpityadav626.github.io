@@ -99,7 +99,8 @@ nav a, .contact-links a, .facts a, .case-links a, .site-footer a {
 .wire { display: none; }
 .intro { padding: 160px var(--edge) 80px; }
 h1 { font-size: clamp(56px, 12vw, 200px); font-weight: 800; line-height: 1; letter-spacing: -0.045em; }
-.intro p { margin-top: 24px; max-width: 24em; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.45; color: var(--soft); }
+.pitch { margin-top: 24px; max-width: 33em; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; color: var(--soft); }
+.pitch p:first-child { margin-bottom: 0.4em; font-size: 1.6em; font-weight: 700; line-height: 1.2; letter-spacing: -0.022em; color: var(--ink); text-wrap: balance; }
 .prints { display: grid; gap: 80px; padding: 0 var(--edge); }
 .photo { position: relative; display: block; overflow: hidden; background: var(--subtle); border-radius: 4px; }
 .photo img { width: 100%; }
@@ -142,7 +143,7 @@ h1 { font-size: clamp(56px, 12vw, 200px); font-weight: 800; line-height: 1; lett
 .live .word { white-space: nowrap; }
 .live .glyph { position: relative; display: inline-block; will-change: transform; }
 .live .glyph:nth-child(1) { margin-right: -0.02em; }
-.live .intro p { position: absolute; top: calc(41svh + min(12vw, 30svh) * 1.5); margin: 0; }
+.live .pitch { position: absolute; top: calc(41svh + min(12vw, 30svh) * 1.5); margin: 0; }
 .thread { position: absolute; width: 2px; margin-left: -1px; background: var(--ink); opacity: 0.55; }
 
 .live .prints { display: flex; align-items: flex-start; gap: 0; padding: 0; }
@@ -312,9 +313,9 @@ h1 { font-size: clamp(56px, 12vw, 200px); font-weight: 800; line-height: 1; lett
     background: var(--canvas); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
 }
 .case::backdrop { background: var(--canvas); }
-.case[open] { animation: arrive 0.6s var(--out); }
+/* Only the next project slides in. From the main page, the photo itself grows into the page */
+.case.next[open] { animation: arrive 0.6s var(--out); }
 @keyframes arrive { from { transform: translateX(100%); } }
-.morphing .case[open] { animation: none; }
 .case-bar {
     position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
     height: 64px; padding: 0 var(--edge); background: var(--canvas); font: 400 14px/1 var(--mono);
@@ -366,7 +367,7 @@ h1 { font-size: clamp(56px, 12vw, 200px); font-weight: 800; line-height: 1; lett
     .site-header { gap: 12px; font-size: 13px; }
     .live .intro { width: 100vw; }
     .live h1 { font-size: 16.4vw; top: 37svh; }
-    .live .intro p { top: calc(37svh + 26vw); left: var(--edge); right: var(--edge); }
+    .live .pitch { top: calc(37svh + 26vw); left: var(--edge); right: var(--edge); }
     .live .print, .live .print:nth-child(n) { --w: 76vw; --h: 40svh; width: 92vw; padding-left: 8vw; }
     .live .print:nth-child(even) { --h: 36svh; }
     .live .print.tag-item { --w: 190px; width: 100vw; padding-left: calc(50vw - 95px); }

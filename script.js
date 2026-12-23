@@ -1094,7 +1094,7 @@
             old.close();
         }
         root.classList.toggle('locked', Boolean(next));
-        if (next) { next.showModal(); next.scrollTop = 0; $('h2', next).focus({ preventScroll: true }); }
+        if (next) { next.classList.toggle('next', Boolean(old)); next.showModal(); next.scrollTop = 0; $('h2', next).focus({ preventScroll: true }); }
         else if (opener) { opener.focus({ preventScroll: true }); opener = null; }
     }
 
@@ -1103,17 +1103,13 @@
         const visible = (node) => { const box = node.getBoundingClientRect(); return box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight; };
         if (!document.startViewTransition || still.matches || !from || !visible(from)) { change(); return; }
         from.style.viewTransitionName = 'shot';
-        root.classList.add('morphing');
         const transition = document.startViewTransition(() => {
             from.style.viewTransitionName = '';
             change();
             if (to) to.style.viewTransitionName = 'shot';
         });
         transition.ready.catch(() => {});
-        transition.finished.finally(() => {
-            if (to) to.style.viewTransitionName = '';
-            root.classList.remove('morphing');
-        });
+        transition.finished.finally(() => { if (to) to.style.viewTransitionName = ''; });
     }
 
     function show(id) {
