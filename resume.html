@@ -1,58 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arpit Yadav — Resume | Full Stack Developer & AI/IoT Engineer</title>
-    
-    <!-- Favicon & Brand Icons -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="shortcut icon" href="favicon.ico">
-    
-    <link rel="stylesheet" href="resume.css?v=2026.46">
-    <script src="resume.js?v=2026.46" defer></script>
+    <title>Resume | Arpit Yadav</title>
+    <meta name="description" content="Resume of Arpit Yadav, full stack developer and computer science student in Kanpur, India: skills, projects, education and achievements.">
+    <link rel="canonical" href="https://arpity.me/resume.html">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="resume.css?v=2026.51">
+    <script src="theme.js?v=2026.51"></script>
+    <script src="resume.js?v=2026.51" defer></script>
 </head>
 <body>
 
-    <!-- Top Action Bar (Hidden during Print) -->
-    <div class="top-action-bar">
-        <div class="bar-left">
-            <a href="https://arpity.me" class="bar-link">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500L4.500 12l6.500 6.500"/></svg> Back to Portfolio (arpity.me)
-            </a>
-        </div>
-        <div class="bar-actions">
-            <button type="button" class="btn-action btn-outline-action print-button">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H3.500V9h17v8H17M7 14h10v7H7z"/></svg> Print / Save PDF
-            </button>
-            <a href="assets/Arpit_Yadav_Resume_Latest.pdf?v=2026.1" download="Arpit_Yadav_Resume.pdf" class="btn-action btn-primary-action">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg> Download Official PDF
-            </a>
-        </div>
+    <!-- Left out when printing -->
+    <header class="bar">
+        <a class="brand" href="/">arpity.me</a>
+        <p><button type="button" class="print-button">Print</button> <a href="assets/Arpit_Yadav_Resume_Latest.pdf" download="Arpit_Yadav_Resume.pdf">Download PDF</a></p>
+    </header>
+    <div class="hang" aria-hidden="true">
+        <svg class="wire" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M-2 -10Q50 150 102 -10"/></svg>
+        <svg class="threads" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 100L50 0L96 100"/></svg>
     </div>
 
-    <!-- Official 1-Page A4 Resume Container -->
-    <div class="resume-page">
+    <main class="resume-page">
         
         <!-- Header -->
         <header class="header">
             <h1>Arpit Yadav</h1>
-            <div class="header-subtitle">Full Stack Developer | 3D Graphics &amp; IoT Systems Engineer | Co-Founder, Apex Intelligence</div>
+            <p class="header-subtitle">Full Stack Developer, 3D Graphics &amp; IoT Systems Engineer, Co-Founder of Apex Intelligence</p>
             <div class="header-contact">
                 <span>Kanpur, UP, India</span>
-                <span class="contact-sep">|</span>
                 <a href="mailto:arpityadav6794@gmail.com">arpityadav6794@gmail.com</a>
-                <span class="contact-sep">|</span>
                 <span>+91 6387834374</span>
-                <span class="contact-sep">|</span>
                 <a href="https://arpit-fun.web.app" target="_blank" rel="noopener noreferrer">arpit-fun.web.app</a>
-                <span class="contact-sep">|</span>
                 <a href="https://github.com/arpityadav626" target="_blank" rel="noopener noreferrer">github.com/arpityadav626</a>
-                <span class="contact-sep">|</span>
                 <a href="https://www.linkedin.com/in/arpit-yadav-944983309/" target="_blank" rel="noopener noreferrer">linkedin.com/in/arpit-yadav</a>
             </div>
         </header>
@@ -105,7 +91,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         Smart Helmet - IoT Road Safety &amp; Accident Mitigation System
-                        <span class="project-links">[ <a href="assets/smart-helmet-prototype.jpg" target="_blank" rel="noopener noreferrer">Prototype</a> | <a href="assets/sih-certificate.jpg" target="_blank" rel="noopener noreferrer">SIH Certificate</a> ]</span>
+                        <span class="project-links"><a href="assets/smart-helmet-prototype.jpg" target="_blank" rel="noopener noreferrer">Prototype</a> <a href="assets/sih-certificate.jpg" target="_blank" rel="noopener noreferrer">SIH Certificate</a></span>
                     </div>
                     <div class="project-tech">Arduino/ESP32, MQ-3 Sensor, C++, GSM/GPS</div>
                 </div>
@@ -121,7 +107,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         Smart Kitchen Safety &amp; Automation (Embedded IoT Prototype)
-                        <span class="project-links">[ <a href="https://arpityadav626.github.io/smart-kitchen/" target="_blank" rel="noopener noreferrer">Live Demo</a> | <a href="https://github.com/arpityadav626/smart-kitchen" target="_blank" rel="noopener noreferrer">GitHub</a> ]</span>
+                        <span class="project-links"><a href="https://arpityadav626.github.io/smart-kitchen/" target="_blank" rel="noopener noreferrer">Live Demo</a> <a href="https://github.com/arpityadav626/smart-kitchen" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                     </div>
                     <div class="project-tech">Embedded C++, Arduino Uno, Python (FastAPI), GSM</div>
                 </div>
@@ -138,7 +124,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         CHRONOFACT - Digital Forensic Investigation Workbench
-                        <span class="project-links">[ <a href="https://arpityadav626.github.io/chronofact/" target="_blank" rel="noopener noreferrer">Live Demo</a> | <a href="https://youtu.be/J8VqyTlGd5w" target="_blank" rel="noopener noreferrer">Video Walkthrough</a> | <a href="https://github.com/arpityadav626/chronofact" target="_blank" rel="noopener noreferrer">GitHub</a> ]</span>
+                        <span class="project-links"><a href="https://arpityadav626.github.io/chronofact/" target="_blank" rel="noopener noreferrer">Live Demo</a> <a href="https://youtu.be/J8VqyTlGd5w" target="_blank" rel="noopener noreferrer">Video Walkthrough</a> <a href="https://github.com/arpityadav626/chronofact" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                     </div>
                     <div class="project-tech">Python, FastAPI, SQLite FTS5, SHA-256, AST</div>
                 </div>
@@ -155,7 +141,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         Developer Portfolio Architecture (arpity.me)
-                        <span class="project-links">[ <a href="https://arpity.me" target="_blank" rel="noopener noreferrer">Live Site</a> | <a href="https://github.com/arpityadav626/arpityadav626.github.io" target="_blank" rel="noopener noreferrer">GitHub</a> ]</span>
+                        <span class="project-links"><a href="https://arpity.me" target="_blank" rel="noopener noreferrer">Live Site</a> <a href="https://github.com/arpityadav626/arpityadav626.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                     </div>
                     <div class="project-tech">Semantic HTML5, Vanilla JavaScript, SVG, Modern CSS</div>
                 </div>
@@ -171,7 +157,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         AI HUB (arpit-fun.web.app) - 3D Discovery Station &amp; Media Suite
-                        <span class="project-links">[ <a href="https://arpit-fun.web.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> | <a href="https://github.com/arpityadav626" target="_blank" rel="noopener noreferrer">GitHub</a> ]</span>
+                        <span class="project-links"><a href="https://arpit-fun.web.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> <a href="https://github.com/arpityadav626" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                     </div>
                     <div class="project-tech">React 19, TypeScript, Three.js, Tailwind CSS</div>
                 </div>
@@ -189,7 +175,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         Monolith Villa (monolith-villa.vercel.app) — Bespoke 3D ArchViz
-                        <span class="project-links">[ <a href="https://monolith-villa.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> ]</span>
+                        <span class="project-links"><a href="https://monolith-villa.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a></span>
                     </div>
                     <div class="project-tech">Three.js, WebGL PBR, OrbitControls, Web Audio API, Vercel</div>
                 </div>
@@ -226,7 +212,7 @@
             </ul>
         </section>
 
-    </div>
+    </main>
 
 </body>
 </html>
