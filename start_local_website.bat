@@ -17,7 +17,7 @@ echo  (Band karne ke liye ye window cross kar dena ya Ctrl + C dabana)
 echo ======================================================================
 echo.
 
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 
 if %ERRORLEVEL% NEQ 0 (
     echo.

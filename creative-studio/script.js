@@ -791,10 +791,45 @@
        ====================================================================== */
     const STORAGE_KEY = 'arpit_studio_creations';
 
+    // An imported file can come from anyone, so nothing in it is trusted:
+    // links must be web addresses, pictures must be pictures, and the rest is plain text
+    function safeLink(value) {
+        try {
+            const url = new URL(String(value || ''));
+            return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function safeImage(value) {
+        return /^data:image\/(png|jpe?g|gif|webp|avif|svg\+xml);base64,[a-z0-9+/=]+$/i.test(value || '') ? value : safeLink(value);
+    }
+
+    function cleanCreation(item, index) {
+        const text = (value, limit) => typeof value === 'string' ? value.slice(0, limit) : '';
+        const made = new Date(item.createdAt);
+        return {
+            id: text(item.id, 60) || `create_${Date.now()}_${index}`,
+            title: text(item.title, 200),
+            category: text(item.category, 60),
+            description: text(item.description, 2000),
+            tags: Array.isArray(item.tags) ? item.tags.filter(t => typeof t === 'string').slice(0, 20).map(t => t.slice(0, 40)) : [],
+            image: safeImage(item.image) || null,
+            demoUrl: safeLink(item.demoUrl),
+            githubUrl: safeLink(item.githubUrl),
+            createdAt: (isNaN(made) ? new Date() : made).toISOString()
+        };
+    }
+
+    function cleanCreations(list) {
+        return Array.isArray(list) ? list.filter(item => item && typeof item === 'object').map(cleanCreation) : [];
+    }
+
     function getCustomCreations() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
-            return raw ? JSON.parse(raw) : [];
+            return raw ? cleanCreations(JSON.parse(raw)) : [];
         } catch (e) {
             return [];
         }
@@ -850,16 +885,16 @@
 
             const mediaHtml = item.image
                 ? `<div class="creation-card-media">
-                     <img src="${item.image}" alt="${escapeHtml(item.title)}" loading="lazy">
+                     <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy">
                      <span class="creation-card-badge">✦ USER CREATION</span>
-                     <button class="creation-delete-btn" data-delete-id="${item.id}" title="Delete creation">
+                     <button class="creation-delete-btn" data-delete-id="${escapeHtml(item.id)}" title="Delete creation">
                          <i class="fas fa-trash"></i>
                      </button>
                    </div>`
                 : `<div class="creation-card-media" style="display:flex;align-items:center;justify-content:center;background:var(--bg-subtle);">
                      <i class="fas fa-sparkles" style="font-size:32px;color:var(--accent-signal);"></i>
                      <span class="creation-card-badge">✦ USER CREATION</span>
-                     <button class="creation-delete-btn" data-delete-id="${item.id}" title="Delete creation">
+                     <button class="creation-delete-btn" data-delete-id="${escapeHtml(item.id)}" title="Delete creation">
                          <i class="fas fa-trash"></i>
                      </button>
                    </div>`;
@@ -871,8 +906,8 @@
                 : '';
 
             const linksHtml = `
-                ${item.demoUrl ? `<a href="${item.demoUrl}" target="_blank" class="btn-secondary" style="font-size:11px;"><i class="fas fa-play"></i> Live Demo</a>` : ''}
-                ${item.githubUrl ? `<a href="${item.githubUrl}" target="_blank" class="btn-secondary" style="font-size:11px;"><i class="fab fa-github"></i> Source</a>` : ''}
+                ${item.demoUrl ? `<a href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size:11px;"><i class="fas fa-play"></i> Live Demo</a>` : ''}
+                ${item.githubUrl ? `<a href="${escapeHtml(item.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size:11px;"><i class="fab fa-github"></i> Source</a>` : ''}
             `;
 
             card.innerHTML = `
@@ -1044,9 +1079,10 @@
             try {
                 const parsed = JSON.parse(e.target.result);
                 if (Array.isArray(parsed)) {
-                    saveCustomCreations(parsed);
+                    const creations = cleanCreations(parsed);
+                    saveCustomCreations(creations);
                     renderCustomCreations();
-                    alert(`Successfully imported ${parsed.length} creations!`);
+                    alert(`Successfully imported ${creations.length} creations!`);
                     if (typeof window.playCozyChime === 'function') window.playCozyChime();
                 } else {
                     alert('Invalid JSON format: expected an array of creations.');
@@ -1057,6 +1093,15 @@
         };
         reader.readAsText(file);
     };
+
+    // The page allows no code inside its HTML, so its buttons are connected here
+    document.querySelectorAll('[data-studio]').forEach(node => {
+        const action = node.dataset.studio;
+        if (action === 'open') node.addEventListener('click', window.openUploadModal);
+        else if (action === 'close') node.addEventListener('click', closeUploadModal);
+        else if (action === 'export') node.addEventListener('click', window.exportCreationsJSON);
+        else if (action === 'import') node.addEventListener('change', () => window.importCreationsJSON(node));
+    });
 
     /* ======================================================================
        7. THEME & SOUND TOGGLES

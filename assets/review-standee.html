@@ -2,29 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Google Review Standee — Monu Egg Center</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    @media print {
-      body { background: white; margin: 0; padding: 0; }
-      .no-print { display: none !important; }
-      .standee-card { box-shadow: none !important; border: 3px solid #000 !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="standee.css"/>
+  <script src="standee.js" defer></script>
 </head>
 <body class="bg-neutral-100 min-h-screen flex flex-col items-center justify-center p-4 font-['Plus_Jakarta_Sans'] text-[#1b1c1a]">
 
   <!-- Print Control Bar -->
   <div class="no-print mb-6 flex items-center gap-3">
-    <button onclick="window.print()" class="px-6 py-2.5 bg-black text-white rounded-lg font-bold text-sm tracking-wide shadow-lg hover:bg-neutral-800 transition flex items-center gap-2 cursor-pointer">
+    <button type="button" class="px-6 py-2.5 bg-black text-white rounded-lg font-bold text-sm tracking-wide shadow-lg hover:bg-neutral-800 transition flex items-center gap-2 cursor-pointer">
       🖨️ Print Review Standee / Save PDF
     </button>
-    <a href="index.html" class="px-5 py-2.5 bg-white border border-neutral-300 text-neutral-700 rounded-lg font-bold text-sm hover:bg-neutral-50 transition">
+    <a href="https://monu-egg-center.vercel.app/" class="px-5 py-2.5 bg-white border border-neutral-300 text-neutral-700 rounded-lg font-bold text-sm hover:bg-neutral-50 transition">
       ← Back to Website
     </a>
   </div>

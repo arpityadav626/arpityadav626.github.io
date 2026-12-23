@@ -1,1559 +1,299 @@
 <!DOCTYPE html>
-
 <!--
-
    Copyright 2026 Arpit Yadav (https://arpity.me)
-
    Licensed under the Apache License, Version 2.0 (the "License");
-
    you may not use this file except in compliance with the License.
-
    You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
-
-<!--
-
-   ======================================================================
-
-   👋 ARPIT'S PORTFOLIO CODE MAP (YAHAN SE AAP KUCH BHI EDIT KAR SAKTE HO):
-
-   ======================================================================
-
-   1. <head>            : Google SEO, Title, Favicon, Fonts (Line 10-75)
-
-   2. Preloader         : Loading screen animation (Line 76-88)
-
-   3. Header / Navbar   : Top Menu, Logo, Dark/Light Mode Toggle, Resume Button (Line 90-140)
-
-   4. Hero Section      : Main Intro "Hi, I'm Arpit Yadav" & Interactive Studio (Line 153-394)
-
-   5. Projects Section  : Aapke 7 Featured Projects ke cards (Line 349-950)
-
-   6. Skills Section    : Interactive Stack / Capabilities (Line 570-618)
-
-   7. About Section     : Bio, Photo, Education & Core Principles (Line 620-664)
-
-   8. Achievements      : SIH Hackathon & Certifications (Line 666-694)
-
-   9. Contact Section   : Email, Phone, Socials & Contact Form (Line 696-745)
-
-   10. Footer           : Bottom Copyright & Back-to-Top (Line 747-766)
-
-   11. Modals & Scripts : Project Detail Popups & JS Links (Line 768-795)
-
-   ======================================================================
-
 -->
-
-<html lang="en" data-mode="light">
-
+<html lang="en" data-theme="light">
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Arpit Yadav | Full Stack Developer, AI &amp; IoT Systems Engineer</title>
-
-    
-
-    <!-- Favicon & Brand Icons (Architectural AY Monogram - Google Search & Multi-DPI Standard) -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96x96.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="manifest" href="/site.webmanifest">
-
-    <meta name="theme-color" content="#0A0A0B">
-
-
-
-    <!-- Google SEO & Metadata -->
-
-    <meta name="description" content="Official engineering portfolio of Arpit Yadav (arpity.me), Full Stack Developer & AI/IoT Systems Engineer. Specializing in high-performance web systems, SIH 2026 Smart Helmet, ChronoFact 2.0 Forensics, and Three.js 3D Digital Twins.">
-
-    <meta name="keywords" content="Arpit Yadav, arpity.me, Full Stack Developer, AI Systems, IoT Systems Engineer, Smart Helmet SIH, ChronoFact Forensics, Three.js Digital Twin, React 19, ESP32, Embedded C++, Web Audio API, WebSockets, REST APIs">
-
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io/f/moevgzjw; form-action https://formspree.io/f/moevgzjw; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com/embed/; require-trusted-types-for 'script'; trusted-types 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arpit Yadav | Full Stack Developer, AI and IoT</title>
+    <meta name="description" content="Arpit Yadav builds across hardware and software: IoT safety prototypes, digital forensics tools and real-time 3D for the web. Computer science (AI and ML) student in Kanpur, India.">
     <meta name="author" content="Arpit Yadav">
-
     <meta name="robots" content="index, follow">
-
+    <meta name="google-site-verification" content="google29457da30806de7f">
+    <meta name="theme-color" content="#F6F5F2">
     <link rel="canonical" href="https://arpity.me/">
 
-    <meta name="google-site-verification" content="google29457da30806de7f">
-
-
-
-    <!-- Open Graph / LinkedIn & Social Preview -->
-
     <meta property="og:type" content="website">
-
     <meta property="og:url" content="https://arpity.me/">
-
-    <meta property="og:site_name" content="arpity.me · Arpit Yadav Engineering Portfolio">
-
-    <meta property="og:title" content="Arpit Yadav | Full Stack Developer, AI &amp; IoT Systems Engineer">
-
-    <meta property="og:description" content="Explore live production systems: SIH 2026 Smart Helmet telemetry, ChronoFact 2.0 Merkle forensics, Three.js 3D Digital Twins, and procedural Web Audio engine.">
-
-    <meta property="og:image" content="https://arpity.me/assets/profile.jpg">
-
-
-
-    <!-- Twitter Card -->
-
+    <meta property="og:site_name" content="Arpit Yadav">
+    <meta property="og:title" content="Arpit Yadav | Full Stack Developer, AI and IoT">
+    <meta property="og:description" content="Arpit Yadav builds across hardware and software: IoT safety prototypes, digital forensics tools and real-time 3D for the web. Computer science (AI and ML) student in Kanpur, India.">
+    <meta property="og:image" content="https://arpity.me/assets/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
-    <meta name="twitter:title" content="Arpit Yadav | Full Stack Developer, AI &amp; IoT Systems Engineer">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=2026.45">
+    <script src="theme.js?v=2026.45"></script>
+    <script src="script.js?v=2026.45" defer></script>
 
-    <meta name="twitter:description" content="Explore live production systems: SIH 2026 Smart Helmet telemetry, ChronoFact 2.0 Merkle forensics, Three.js 3D Digital Twins, and procedural Web Audio engine.">
-
-    <meta name="twitter:image" content="https://arpity.me/assets/profile.jpg">
-
-
-
-    <!-- Google Structured Data (JSON-LD) for Search Rich Results -->
-
-    <script type="application/ld+json">
-
-    {
-
-      "@context": "https://schema.org",
-
-      "@type": "Person",
-
-      "name": "Arpit Yadav",
-
-      "url": "https://arpity.me/",
-
-      "image": "https://arpity.me/assets/profile.jpg",
-      "logo": "https://arpity.me/icon-512x512.png",
-
-      "jobTitle": "Full Stack Developer & IoT Enthusiast",
-
-      "worksFor": {
-
-        "@type": "Organization",
-
-        "name": "Axis Institute of Technology and Management"
-
-      },
-
-      "sameAs": [
-
-        "https://www.linkedin.com/in/arpit-yadav-944983309/",
-
-        "https://github.com/arpityadav626"
-
-      ],
-
-      "knowsAbout": ["Full Stack Web Development", "IoT", "Arduino", "ESP32", "Python", "React", "JavaScript", "C++"]
-
-    }
-
-    </script>
-
-    
-
-    <!-- Google Fonts & Font Awesome Icons -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    
-
-    <link rel="stylesheet" href="style.css?v=2026.25">
-
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Arpit Yadav", "url": "https://arpity.me/", "image": "https://arpity.me/assets/profile.jpg", "jobTitle": "Full Stack Developer", "affiliation": {"@type": "CollegeOrUniversity", "name": "Axis Institute of Technology and Management"}, "sameAs": ["https://www.linkedin.com/in/arpit-yadav-944983309/", "https://github.com/arpityadav626", "https://leetcode.com/u/arpityadav626/"], "knowsAbout": ["Full stack web development", "IoT", "ESP32", "Arduino", "Python", "React", "JavaScript", "C++", "Three.js"]}</script>
 </head>
+<body>
+    <a class="skip" href="#about">Skip the slideshow</a>
 
-<body class="light-theme" data-mode="light">
-
-    <!-- 0. High-End Editorial Intro Preloader -->
-
-    <div id="intro-preloader" class="intro-preloader" aria-hidden="true">
-
-        <div class="preloader-backdrop"></div>
-
-        <div class="preloader-title-wrap">
-
-            <h1 class="preloader-headline" aria-label="Arpit Yadav">
-
-                <span class="preloader-part preloader-left">Arpit</span>
-
-                <span class="preloader-part preloader-right">Yadav</span>
-
-            </h1>
-
-        </div>
-
-    </div>
-
-
-
-
-
-    <!-- 0. Skiper 71: Subpixel Scroll Progress Indicator -->
-
-    <div class="scroll-progress-line" id="scroll-progress-line" aria-hidden="true"></div>
-
-
-
-    <!-- 1. Flat Minimal Awwwards Header -->
-
-    <header class="header">
-
-        <div class="header-inner">
-
-            <a href="#home" class="brand-link">arpity.me</a>
-
-
-
-            <nav class="navbar" id="navbar">
-
-                <a href="#projects" class="nav-link">Work</a>
-
-                <a href="#skills" class="nav-link">Skills</a>
-
-                <a href="#achievements" class="nav-link">Honors</a>
-
-                <a href="#contact" class="nav-link">Contact</a>
-
-                
-
-                <a href="assets/Arpit_Yadav_Resume_Latest.pdf?v=2026.5" target="_blank" rel="noopener noreferrer" class="nav-link nav-resume-link">Resume ↗</a>
-
-            </nav>
-
-
-
-            <div class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation"><i class="fas fa-bars"></i></div>
-
-        </div>
-
+    <header class="site-header">
+        <a class="brand" href="#top">arpity.me</a>
+        <button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="Dark theme"><span></span></button>
+        <nav aria-label="Main"><a href="#work">Work</a> <a href="#about">About</a> <a href="#contact">Contact</a> <a class="nav-resume" href="assets/Arpit_Yadav_Resume_Latest.pdf" target="_blank" rel="noopener noreferrer">Resume</a></nav>
     </header>
 
-
-
-    <main>
-
-        <!-- 2. Minimalist Editorial Hero (Tight Centered Container) -->
-
-        <section class="hero hero-editorial" id="home">
-
-            <span id="about" class="section-anchor" aria-hidden="true"></span>
-
-            <div class="hero-ambient-backdrop" aria-hidden="true"></div>
-
-
-
-            <div class="hero-editorial-wrap">
-
-                <h1 class="hero-title hero-headline-converge" aria-label="Arpit Yadav">
-
-                    <span class="headline-part headline-left">Arpit</span><span class="headline-part headline-right">Yadav</span>
-
-                </h1>
-
-                <h2 class="hero-subtitle hero-anim-item" style="--anim-order: 2">
-
-                    Full-Stack Developer · AI &amp; IoT Systems Engineer
-
-                </h2>
-
-
-
-                <div class="hero-bio-container hero-anim-item" style="--anim-order: 3">
-
-                    <p class="hero-bio-lead">
-
-                        Computer Science (AI &amp; ML) undergraduate at <strong>Axis Institute of Technology and Management, Kanpur (2025-2029)</strong>. I build across hardware and software: from an ESP32 ignition-interlock helmet for Smart India Hackathon, to a cryptographic digital forensics tool for BSA Section 63(4) evidence, and a 3D smart-kitchen hazard monitor.
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="hero-actions hero-anim-item" style="--anim-order: 4">
-
-                    <a href="#projects" class="btn btn-primary sound-hover ripple-btn">View Projects <i class="fas fa-arrow-down"></i></a>
-
-                    <a href="#contact" class="btn btn-outline sound-hover ripple-btn">Get In Touch <i class="fas fa-arrow-down"></i></a>
-
-                </div>
-
-
-
-                <div class="social-bar hero-anim-item" style="--anim-order: 5">
-
-                    <span class="social-label">Direct Line:</span>
-
-                    <div class="email-copy-wrap">
-
-                        <a href="mailto:arpityadav6794@gmail.com" class="social-pill-link sound-hover" title="Email Arpit">
-
-                            <i class="fas fa-envelope"></i> arpityadav6794@gmail.com
-
-                        </a>
-
-                        <button type="button" class="copy-email-btn sound-hover" id="hero-copy-email-btn" title="Copy email address" aria-label="Copy email address">
-
-                            <i class="far fa-copy" id="hero-copy-email-icon"></i>
-
-                            <span class="copy-toast-bubble" id="hero-copy-toast-bubble">Copied!</span>
-
-                        </button>
-
+    <main id="top">
+        <!-- One wire: the name hangs at the start, the projects further along. Scrolling slides it. -->
+        <section class="scene" aria-label="Arpit Yadav and selected work">
+            <div class="stage">
+                <svg class="wire" aria-hidden="true"><defs><clipPath id="live-part"><rect x="0" y="0" width="0" height="100%"/></clipPath><linearGradient id="cable" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop class="cable-wire"/><stop class="cable-photo" offset="1"/></linearGradient></defs><path class="wire-base"/><path class="wire-live" clip-path="url(#live-part)"/><path class="wire-pins"/><circle class="wire-head" r="5"/></svg>
+                <div class="track">
+                    <div class="intro">
+                        <h1 aria-label="Arpit Yadav"><span class="word" aria-hidden="true"><span class="glyph">A</span><span class="glyph">r</span><span class="glyph">p</span><span class="glyph">i</span><span class="glyph">t</span></span> <span class="word" aria-hidden="true"><span class="glyph">Y</span><span class="glyph">a</span><span class="glyph">d</span><span class="glyph">a</span><span class="glyph">v</span></span></h1>
+                        <p>Full stack developer working on AI, connected hardware and real-time 3D.</p>
                     </div>
-
-                    <a href="https://github.com/arpityadav626" target="_blank" rel="noopener noreferrer" class="social-link sound-hover" title="GitHub Profile"><i class="fab fa-github"></i></a>
-
-                    <a href="https://www.linkedin.com/in/arpit-yadav-944983309/" target="_blank" rel="noopener noreferrer" class="social-link sound-hover" title="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
-
+                    <h2 class="sr" id="work">Work</h2>
+                    <ol class="prints">
+                    <li class="print" data-project="smart-helmet">
+                        <div class="hang">
+                            <a class="photo" href="#smart-helmet" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/smart-rider.webp" width="1428" height="900" alt="" fetchpriority="low" decoding="async" draggable="false"></a>
+                        </div>
+                        <div class="caption">
+                            <h3><a href="#smart-helmet" aria-haspopup="dialog" draggable="false">Smart Rider</a></h3>
+                            <p>A helmet that keeps a two-wheeler from starting if the rider has been drinking or isn’t wearing it.</p>
+                            <p class="tech">ESP32, sensors, GSM</p>
+                        </div>
+                    </li>
+                    <li class="print" data-project="chronofact">
+                        <div class="hang">
+                            <a class="photo" href="#chronofact" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/chronofact.webp" width="1428" height="900" alt="" fetchpriority="low" decoding="async" draggable="false"><span class="has-video">Video</span></a>
+                        </div>
+                        <div class="caption">
+                            <h3><a href="#chronofact" aria-haspopup="dialog" draggable="false">ChronoFact</a></h3>
+                            <p>An evidence ledger for digital forensics, where any later edit shows.</p>
+                            <p class="tech">React, Node.js, Python</p>
+                        </div>
+                    </li>
+                    <li class="print" data-project="smart-kitchen">
+                        <div class="hang">
+                            <a class="photo" href="#smart-kitchen" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/smart-kitchen.webp" width="1428" height="900" alt="" loading="lazy" decoding="async" draggable="false"><span class="has-video">Video</span></a>
+                        </div>
+                        <div class="caption">
+                            <h3><a href="#smart-kitchen" aria-haspopup="dialog" draggable="false">Smart Kitchen</a></h3>
+                            <p>A scale-model kitchen that vents its own gas leaks and puts out its own fires.</p>
+                            <p class="tech">Arduino, C++, Three.js</p>
+                        </div>
+                    </li>
+                    <li class="print tag-item">
+                        <div class="hang">
+                            <a class="tag" href="https://github.com/arpityadav626" target="_blank" rel="noopener noreferrer" draggable="false">More on GitHub</a>
+                            <ul class="signs">
+                                <li class="sign"><a href="https://monolith-villa.vercel.app/" target="_blank" rel="noopener noreferrer" draggable="false">Monolith Villa</a></li>
+                                <li class="sign"><a href="https://github.com/arpityadav626/luxe-wear" target="_blank" rel="noopener noreferrer" draggable="false">Luxe Wear</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    </ol>
                 </div>
-
             </div>
-
         </section>
 
-
-
-        <!-- ========================================================
-
-             🟢 SECTION 3: FEATURED PROJECTS (Aapke 7 Main Projects)
-
-             Har project ka card yahan hai:
-
-             - 01: Smart Helmet (SIH Hardware)
-
-             - 02: Smart Kitchen (Arduino + 3D Twin)
-
-             - 03: ChronoFact (Cyber Forensic)
-
-             - 04: AI Hub (arpit.fun Media Discovery)
-
-             - 05: Monolith Villa (Apex Intelligence 3D ArchViz)
-
-             - 06: Monu Egg Center (Cloud Kitchen & QR Suite)
-
-             - 07: Luxe Wear (Editorial Apparel & 360° Motion)
-
-             - 08: Himalayan Expedition (Winter Travel Platform)
-
-             ======================================================== -->
-
-        <section class="section projects-section" id="projects" aria-label="Featured Projects">
-
-            <div class="section-header">
-
-                <h2 class="section-title">Featured Projects</h2>
-
-                <p class="section-desc">Hardware-integrated prototypes, AI forensics, and immersive web platforms.</p>
-
-            </div>
-
-
-
-            <div class="projects-grid">
-
-                <div class="project-card card-sih" data-project="smart-helmet" data-skills="arduino esp32 sensors cpp embedded-c c linux iot gsm-gps fsm freertos">
-
-                                                                
-
-                <div class="card-visual-slot">
-
-                <div class="card-visual-inner">
-
-                <img src="assets/smart-helmet-prototype.jpg" alt="Smart Helmet Telemetry Prototype" class="card-preview-img" loading="lazy">
-
-                <div class="card-visual-overlay"></div>
-
-                <span class="badge sih-badge visual-badge"><i class="fas fa-microchip"></i> SIH 2026 Hardware IoT</span>
-
-                </div>
-
-                </div>
-
-                
-
-                <div class="card-step-row">
-
-                <div class="card-step-badge">01</div>
-
-                <div class="card-step-line" aria-hidden="true"></div>
-
-                </div>
-
-                
-
-                <div class="card-info-slot">
-
-                <h3 class="project-title">Smart Rider: IoT Helmet Telemetry</h3>
-
-                <p class="project-summary">
-
-                Closed-loop two-wheeler safety interlock on ESP32. Integrates real-time MQ-3 breath alcohol detection with ignition cutoff, capacitive helmet-wear verification, and an MPU-6050 6-axis IMU triggering instant GSM/GPS SMS crash coordinates.
-
-                </p>
-
-                <div class="tech-stack-pills">
-
-                <span data-skill="esp32">ESP32</span>
-
-                <span data-skill="embedded-c">Embedded C++</span>
-
-                <span data-skill="sensors">MQ-3 &amp; IMU Sensors</span>
-
-                <span data-skill="gsm-gps">GSM &amp; GPS Telemetry</span>
-
-                <span>IoT Cloud</span>
-
-                </div>
-
-                <div class="card-links">
-
-                <button class="card-btn primary sound-hover ripple-btn open-modal-btn" data-project="smart-helmet">
-
-                Details <i class="fas fa-expand-alt"></i>
-
-                </button>
-
-                <a href="https://github.com/arpityadav626/smart-helmet" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                GitHub <i class="fab fa-github"></i>
-
-                </a>
-
-                <a href="https://www.linkedin.com/in/arpit-yadav-944983309/details/projects/" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                LinkedIn <i class="fab fa-linkedin-in"></i>
-
-                </a>
-
-                </div>
-
-                </div>
-
-                </div>
-
-
-
-                <div class="project-card card-kitchen" data-project="smart-kitchen" data-skills="arduino esp32 sensors cpp python c microcontrollers threejs websockets rest-api gsm-gps fsm freertos postman">
-
-                                                                
-
-                <div class="card-visual-slot">
-
-                <div class="card-visual-inner">
-
-                <img src="assets/smart-kitchen-prototype.jpg" alt="SAFETY-FI 96X Prototype" class="card-preview-img" loading="lazy">
-
-                <div class="card-visual-overlay"></div>
-
-                <span class="badge live-badge visual-badge"><i class="fas fa-circle"></i> B.Tech CS-AIML • 3D Prototype</span>
-
-                </div>
-
-                </div>
-
-                
-
-                <div class="card-step-row">
-
-                <div class="card-step-badge">02</div>
-
-                <div class="card-step-line" aria-hidden="true"></div>
-
-                </div>
-
-                
-
-                <div class="card-info-slot">
-
-                <h3 class="project-title">Smart Kitchen Safety System</h3>
-
-                <p class="project-summary">
-
-                18×15" scaled 3D kitchen prototype with Arduino Uno hazard mitigation, MQ-2 gas/smoke sensing, optical flame suppression, and Three.js digital twin. Built as an AITM CS-AIML engineering project.
-
-                </p>
-
-                <div class="tech-stack-pills">
-
-                <span data-skill="arduino">Arduino Uno</span>
-
-                <span data-skill="sensors">MQ-2 &amp; Flame</span>
-
-                <span data-skill="sensors">DHT11 Climate</span>
-
-                <span data-skill="python">Python Serial</span>
-
-                <span>Three.js 3D Twin</span>
-
-                </div>
-
-                <div class="card-links">
-
-                <button class="card-btn primary sound-hover ripple-btn open-modal-btn" data-project="smart-kitchen">
-
-                Details <i class="fas fa-expand-alt"></i>
-
-                </button>
-
-                <a href="https://github.com/arpityadav626/smart-kitchen" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                GitHub <i class="fab fa-github"></i>
-
-                </a>
-
-                <a href="https://youtu.be/pivb5MaotJo" target="_blank" class="card-btn youtube-btn sound-hover ripple-btn" title="Watch Walkthrough on YouTube">
-
-                <i class="fab fa-youtube"></i> Video
-
-                </a>
-
-                <a href="https://arpityadav626.github.io/smart-kitchen/" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                Live Site <i class="fas fa-external-link-alt"></i>
-
-                </a>
-
-                </div>
-
-                </div>
-
-                </div>
-
-
-
-                <div class="project-card card-chronofact" data-project="chronofact" data-skills="python fastapi js html-css tailwind git github react nodejs express merkle rest-api docker linux db-security jwt-auth sql sqlite postman cicd">
-
-                                                                
-
-                <div class="card-visual-slot">
-
-                <div class="card-visual-inner">
-
-                <img src="assets/chronofact-preview.jpg" alt="ChronoFact 2.0 Preview" class="card-preview-img" loading="lazy">
-
-                <div class="card-visual-overlay"></div>
-
-                <span class="badge live-badge visual-badge"><i class="fas fa-circle"></i> Section 63(4) BSA 2023 Compliant</span>
-
-                </div>
-
-                </div>
-
-                
-
-                <div class="card-step-row">
-
-                <div class="card-step-badge">03</div>
-
-                <div class="card-step-line" aria-hidden="true"></div>
-
-                </div>
-
-                
-
-                <div class="card-info-slot">
-
-                <h3 class="project-title">ChronoFact 2.0 Forensics Engine</h3>
-
-                <p class="project-summary">
-
-                Air-gapped digital evidence verification workbench utilizing Merkle tree cryptographic hashing (SHA-256) for immutable evidentiary audit trails, cross-source quote verification, and automated court-admissible BSA Section 63(4) statutory certificates.
-
-                </p>
-
-                <div class="tech-stack-pills">
-
-                <span data-skill="react">React</span>
-
-                <span data-skill="nodejs">Node.js</span>
-
-                <span data-skill="express">Express</span>
-
-                <span data-skill="db-security">Database Security</span>
-
-                <span data-skill="merkle">Merkle Hash</span>
-
-                <span data-skill="rest-api">REST APIs</span>
-
-                </div>
-
-                <div class="card-links">
-
-                <button class="card-btn primary sound-hover ripple-btn open-modal-btn" data-project="chronofact">
-
-                Details <i class="fas fa-expand-alt"></i>
-
-                </button>
-
-                <a href="https://github.com/arpityadav626/chronofact" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                GitHub <i class="fab fa-github"></i>
-
-                </a>
-
-                <a href="https://youtu.be/J8VqyTlGd5w" target="_blank" class="card-btn youtube-btn sound-hover ripple-btn" title="Watch 3-Minute Walkthrough on YouTube">
-
-                <i class="fab fa-youtube"></i> Video
-
-                </a>
-
-                <a href="https://arpityadav626.github.io/chronofact/" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                Live Site <i class="fas fa-external-link-alt"></i>
-
-                </a>
-
-                </div>
-
-                </div>
-
-                </div>
-
-
-
-                <div class="project-card card-aihub" data-project="ai-hub" data-skills="ai react typescript js tailwind threejs web-audio firebase github jwt-auth websockets nextjs cicd">
-
-                                                                
-
-                <div class="card-visual-slot">
-
-                <div class="card-visual-inner">
-
-                <img src="assets/ai-hub-preview.jpg" alt="AI Hub Preview" class="card-preview-img" loading="lazy">
-
-                <div class="card-visual-overlay"></div>
-
-                <span class="badge live-badge visual-badge"><i class="fas fa-circle"></i> 130+ Platforms Indexed</span>
-
-                </div>
-
-                </div>
-
-                
-
-                <div class="card-step-row">
-
-                <div class="card-step-badge">04</div>
-
-                <div class="card-step-line" aria-hidden="true"></div>
-
-                </div>
-
-                
-
-                <div class="card-info-slot">
-
-                <h3 class="project-title">AI Hub: Unified AI &amp; Media Discovery</h3>
-
-                <p class="project-summary">
-
-                High-speed developer workspace aggregating 130+ global AI, streaming, and literature platforms. Features interactive Three.js 3D spatial node navigation, zero-latency search indexing, in-app 4K viewport, and ambient Web Audio synthesizer.
-
-                </p>
-
-                <div class="tech-stack-pills">
-
-                <span data-skill="react">React 19</span>
-
-                <span data-skill="typescript">TypeScript</span>
-
-                <span data-skill="threejs">Three.js</span>
-
-                <span data-skill="tailwind">Tailwind CSS</span>
-
-                <span data-skill="firebase">Firebase</span>
-
-                <span data-skill="web-audio">Web Audio API</span>
-
-                </div>
-
-                <div class="card-links">
-
-                <button class="card-btn primary sound-hover ripple-btn open-modal-btn" data-project="ai-hub">
-
-                Details <i class="fas fa-expand-alt"></i>
-
-                </button>
-
-                <a href="https://github.com/arpityadav626/arpit.fun" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                GitHub <i class="fab fa-github"></i>
-
-                </a>
-
-                <a href="https://arpit-fun.web.app/" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                Live Site <i class="fas fa-external-link-alt"></i>
-
-                </a>
-
-                </div>
-
-                </div>
-
-                </div>
-
-
-
-                <div class="project-card card-monolith" data-project="monolith-villa" data-skills="threejs web-audio shaders js vercel html-css">
-
-                                                                
-
-                <div class="card-visual-slot">
-
-                <div class="card-visual-inner">
-
-                <img src="assets/monolith-villa-preview.jpg" alt="Monolith Villa Preview" class="card-preview-img" loading="lazy">
-
-                <div class="card-visual-overlay"></div>
-
-                <span class="badge live-badge visual-badge"><i class="fas fa-cube"></i> Live WebGL 3D</span>
-
-                </div>
-
-                </div>
-
-                
-
-                <div class="card-step-row">
-
-                <div class="card-step-badge">05</div>
-
-                <div class="card-step-line" aria-hidden="true"></div>
-
-                </div>
-
-                
-
-                <div class="card-info-slot">
-
-                <h3 class="project-title">Monolith Villa: 3D Spatial Digital Twin</h3>
-
-                <p class="project-summary">
-
-                Photorealistic 3D spatial digital twin of a 14,200 sq.ft luxury villa engineered with scroll-interpolated camera splines, spatial HUD matrix projection, and procedural ambient audio.
-
-                </p>
-
-                <div class="tech-stack-pills">
-
-                <span data-skill="threejs">Three.js</span>
-
-                <span data-skill="shaders">GLSL Shaders &amp; PBR</span>
-
-                <span>3D WebGL</span>
-
-                <span data-skill="web-audio">Web Audio API</span>
-
-                <span data-skill="vercel">Vercel Edge</span>
-
-                </div>
-
-                <div class="card-links">
-
-                <button class="card-btn primary sound-hover ripple-btn open-modal-btn" data-project="monolith-villa">
-
-                Details <i class="fas fa-expand-alt"></i>
-
-                </button>
-
-                <a href="https://monolith-villa.vercel.app/" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                Live Site <i class="fas fa-external-link-alt"></i>
-
-                </a>
-
-                </div>
-
-                </div>
-
-                </div>
-
-
-
-                <div class="project-card card-monu" data-project="monu-egg-center" data-skills="firebase js tailwind vercel html-css sql nextjs">
-
-                                                                
-
-                <div class="card-visual-slot">
-
-                <div class="card-visual-inner">
-
-                <img src="assets/monu-egg-center-preview.jpg" alt="Monu Egg Center Cloud Kitchen & Smart QR Suite Preview" class="card-preview-img" loading="lazy">
-
-                <div class="card-visual-overlay"></div>
-
-                <span class="badge live-badge visual-badge"><i class="fas fa-store"></i> Live Commercial System</span>
-
-                </div>
-
-                </div>
-
-                
-
-                <div class="card-step-row">
-
-                <div class="card-step-badge">06</div>
-
-                <div class="card-step-line" aria-hidden="true"></div>
-
-                </div>
-
-                
-
-                <div class="card-info-slot">
-
-                <h3 class="project-title">Monu Egg Center: Cloud Kitchen &amp; Smart QR Suite</h3>
-
-                <p class="project-summary">
-
-                Commercial cloud kitchen digital ecosystem featuring real-time menu &amp; gym diet packs manager with Firebase Firestore sync, Google review rating funnel with automated clipboard injection, and print-ready digital table QR standees.
-
-                </p>
-
-                <div class="tech-stack-pills">
-
-                <span data-skill="firebase">Firebase Firestore</span>
-
-                <span data-skill="js">Cloud Realtime Sync</span>
-
-                <span data-skill="tailwind">Tailwind CSS</span>
-
-                <span data-skill="vercel">Vercel Edge</span>
-
-                <span>Smart QR Architecture</span>
-
-                <span>Google Maps API</span>
-
-                </div>
-
-                <div class="card-links">
-
-                <button class="card-btn primary sound-hover ripple-btn open-modal-btn" data-project="monu-egg-center">
-
-                Details <i class="fas fa-expand-alt"></i>
-
-                </button>
-
-                <a href="https://monu-egg-center.vercel.app/" target="_blank" class="card-btn outline sound-hover ripple-btn">
-
-                Live Site <i class="fas fa-external-link-alt"></i>
-
-                </a>
-
-                </div>
-
-                </div>
-
-                </div>
-
-
-
-                <div class="project-card card-luxe-wear" data-project="luxe-wear" data-skills="nextjs react typescript js tailwind html-css git github cicd">
-
-                                                                
-
-                <div class="card-visual-slot">
-
-                <div class="card-visual-inner">
-
-                <img src="assets/luxe-wear-preview.jpg" alt="Luxe Wear Architectural Menswear &amp; 360° Turntable Preview" class="card-preview-img" loading="lazy">
-
-                <div class="card-visual-overlay"></div>
-
-                <span class="badge live-badge visual-badge"><i class="fas fa-circle"></i> Live Editorial · 360°</span>
-
-                </div>
-
-                </div>
-
-                
-
-                <div class="card-step-row">
-
-                <div class="card-step-badge">07</div>
-
-                <div class="card-step-line" aria-hidden="true"></div>
-
-                </div>
-
-                
-
-                <div class="card-info-slot">
-
-                <h3 class="project-title">Luxe Wear: Architectural Apparel Showcase</h3>
-
-                <p class="project-summary">
-
-                Quiet-luxury menswear editorial built with Next.js 16, GSAP ScrollTrigger, Lenis momentum scroll, and a 360-frame sub-frame blended WebP overshirt turntable on unified obsidian and warm-stone panels.
-
-                </p>
-
-                <div class="tech-stack-pills">
-
-                <span data-skill="nextjs">Next.js 16</span>
-
-                <span data-skill="react">React 19</span>
-
-                <span data-skill="typescript">TypeScript</span>
-
-                <span data-skill="tailwind">Tailwind CSS</span>
-
-                <span data-skill="js">GSAP &amp; Lenis</span>
-
-                <span>Canvas 2D Turntable</span>
-
-                <span data-skill="cicd">GitHub Pages</span>
-
-                </div>
-
-                <div class="card-links">
-
-                <button class="card-btn primary sound-hover ripple-btn open-modal-btn" data-project="luxe-wear">
-
-                Details <i class="fas fa-expand-alt"></i>
-
-                </button>
-
-                <a href="https://github.com/arpityadav626/luxe-wear" target="_blank" rel="noopener noreferrer" class="card-btn outline sound-hover ripple-btn">
-
-                GitHub <i class="fab fa-github"></i>
-
-                </a>
-
-                <a href="https://arpity.me/luxe-wear/" target="_blank" rel="noopener noreferrer" class="card-btn outline sound-hover ripple-btn">
-
-                Live Site <i class="fas fa-external-link-alt"></i>
-
-                </a>
-
-                </div>
-
-                </div>
-
-                </div>
-
-
-
-            
-                <!-- Project 08: Himalayan Winter Expedition Platform -->
-                <div class="project-card card-expedition" data-project="himalayan-expedition" data-skills="html-css js vercel responsive ui-ux svg web-design">
-                <div class="card-visual-slot">
-                <div class="card-visual-inner">
-                <img src="assets/himalayan-expedition-preview.jpg" alt="Himalayan Winter Expedition Platform Preview" class="card-preview-img" loading="lazy">
-                <div class="card-visual-overlay"></div>
-                <span class="badge live-badge visual-badge"><i class="fas fa-mountain"></i> Live Production Platform</span>
-                </div>
-                </div>
-                <div class="card-step-row">
-                <div class="card-step-badge">08</div>
-                <div class="card-step-line" aria-hidden="true"></div>
-                </div>
-                <div class="card-info-slot">
-                <h3 class="project-title">Himalayan Expedition: Winter Travel Platform</h3>
-                <p class="project-summary">
-                Cinematic, mobile-first expedition booking and itinerary platform engineered with pure vanilla ES6+, SVG coordinate routing, interactive canvas snowfall, sticky photo cross-fading, dynamic packing checklist sync, and multi-coordinator WhatsApp automation.
-                </p>
-                <div class="tech-stack-pills">
-                <span data-skill="html-css">HTML5 &amp; CSS3</span>
-                <span data-skill="js">Vanilla ES6+</span>
-                <span data-skill="vercel">Vercel Edge</span>
-                <span>SVG Route Circuit</span>
-                <span>Canvas Snowfall Engine</span>
-                <span>LocalStorage Sync</span>
-                </div>
-                <div class="card-links">
-                <button class="card-btn primary sound-hover ripple-btn open-modal-btn" data-project="himalayan-expedition">
-                Details <i class="fas fa-expand-alt"></i>
-                </button>
-                <a href="https://collegetripbrochure.vercel.app" target="_blank" rel="noopener noreferrer" class="card-btn outline sound-hover ripple-btn">
-                Live Site <i class="fas fa-external-link-alt"></i>
-                </a>
-                </div>
-                </div>
-                </div>
-
-</div>
-
+        <section class="about" id="about" aria-labelledby="about-title">
+            <h2 class="sr" id="about-title">About</h2>
+            <p class="statement slide">I study computer science in Kanpur and build things that sense, decide and act, in hardware and in the browser.</p>
+            <ul class="facts">
+                <li class="slide"><h3>B.Tech, Computer Science (AI and ML)</h3><p>Axis Institute of Technology and Management, 2025–2029</p></li>
+                <li class="slide"><h3>Smart India Hackathon 2026</h3><p>Internal round, Team Smart Rider</p><a href="assets/sih-certificate.jpg" target="_blank" rel="noopener noreferrer">Certificate</a></li>
+                <li class="slide"><h3>250+ problems solved</h3><p>LeetCode and GeeksforGeeks</p><a href="https://leetcode.com/u/arpityadav626/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+                <li class="slide"><h3>Cybersuraksha training</h3><p>Network defence and system audits, C3i Hub</p></li>
+            </ul>
         </section>
 
-
-
-        <!-- ========================================================
-
-             🟢 SECTION 4: TECHNICAL SKILLS (Aapke Saare Technical Skills)
-
-             - Languages (C, C++, JS, TS, Python)
-
-             - Frontend & Backend (React, Node, Express, Tailwind)
-
-             - 3D & Graphics (Three.js, GLSL Shaders, Web Audio)
-
-             - IoT & Hardware (ESP32, Arduino, Sensors)
-
-             - Tools & Databases (Git, GitHub, Vercel, Linux)
-
-             ======================================================== -->
-
-        <section class="section skills-section" id="skills">
-
-            <div class="section-header">
-
-                <h2 class="section-title">Technical Skills</h2>
-
-                <p class="section-desc">Categorized stack used for software engineering & hardware integration.</p>
-
-                <div class="skills-interactive-hint" id="skills-interactive-hint">
-
-                    <span class="hint-pulse"></span> <span id="hint-text">Hover or click any skill to highlight linked projects</span>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="skills-categories-grid">
-
-                
-
-                <div class="skill-category-card">
-
-                    <div class="category-title"><i class="fas fa-terminal"></i> Languages</div>
-
-                    <div class="pill-group">
-
-                        <span class="skill-pill sound-hover" data-skill="c"><i class="fas fa-code"></i> C</span>
-
-                        <span class="skill-pill sound-hover" data-skill="cpp"><i class="fas fa-code"></i> C++</span>
-
-                        <span class="skill-pill sound-hover" data-skill="js"><i class="fab fa-js"></i> JavaScript</span>
-
-                        <span class="skill-pill sound-hover" data-skill="typescript"><i class="fab fa-js"></i> TypeScript</span>
-
-                        <span class="skill-pill sound-hover" data-skill="python"><i class="fab fa-python"></i> Python</span>
-
-                          <span class="skill-pill sound-hover" data-skill="sql"><i class="fas fa-database"></i> SQL</span>
-
-                    </div>
-
-                </div>
-
-
-
-                <div class="skill-category-card">
-
-                    <div class="category-title"><i class="fas fa-layer-group"></i> Frontend & Backend</div>
-
-                    <div class="pill-group">
-
-                        <span class="skill-pill sound-hover" data-skill="react"><i class="fab fa-react"></i> React 19</span>
-
-                          <span class="skill-pill sound-hover" data-skill="nextjs"><i class="fas fa-layer-group"></i> Next.js</span>
-
-                        <span class="skill-pill sound-hover" data-skill="nodejs"><i class="fab fa-node-js"></i> Node.js</span>
-
-                        <span class="skill-pill sound-hover" data-skill="express"><i class="fas fa-server"></i> Express</span>
-
-                          <span class="skill-pill sound-hover" data-skill="fastapi"><i class="fas fa-bolt"></i> FastAPI</span>
-
-                        <span class="skill-pill sound-hover" data-skill="rest-api"><i class="fas fa-network-wired"></i> REST APIs</span>
-
-                        <span class="skill-pill sound-hover" data-skill="websockets"><i class="fas fa-plug"></i> WebSockets</span>
-
-                        <span class="skill-pill sound-hover" data-skill="html-css"><i class="fab fa-html5"></i> Html5 &amp; Css3</span>
-
-                        <span class="skill-pill sound-hover" data-skill="tailwind"><i class="fas fa-wind"></i> Tailwind CSS</span>
-
-                    </div>
-
-                </div>
-
-
-
-                <div class="skill-category-card">
-
-                    <div class="category-title"><i class="fas fa-brain"></i> AI &amp; Frontier Tech</div>
-
-                    <div class="pill-group">
-
-                        <span class="skill-pill sound-hover" data-skill="ai"><i class="fas fa-brain"></i> Generative AI &amp; LLMs</span>
-
-                        <span class="skill-pill sound-hover" data-skill="threejs"><i class="fas fa-cube"></i> Three.js / WebGL</span>
-
-                        <span class="skill-pill sound-hover" data-skill="shaders"><i class="fas fa-magic"></i> GLSL Shaders &amp; PBR</span>
-
-                        <span class="skill-pill sound-hover" data-skill="web-audio"><i class="fas fa-volume-up"></i> Web Audio API</span>
-
-                        <span class="skill-pill sound-hover" data-skill="firebase"><i class="fas fa-fire"></i> Google Firebase</span>
-
-                    </div>
-
-                </div>
-
-
-
-                <div class="skill-category-card">
-
-                    <div class="category-title"><i class="fas fa-microchip"></i> IoT &amp; Hardware</div>
-
-                    <div class="pill-group">
-
-                        <span class="skill-pill sound-hover" data-skill="esp32"><i class="fas fa-memory"></i> ESP32</span>
-
-                        <span class="skill-pill sound-hover" data-skill="arduino"><i class="fas fa-microchip"></i> Arduino</span>
-
-                        <span class="skill-pill sound-hover" data-skill="sensors"><i class="fas fa-wave-square"></i> Sensors &amp; Actuators</span>
-
-                        <span class="skill-pill sound-hover" data-skill="embedded-c"><i class="fas fa-laptop-code"></i> Embedded C++</span>
-
-                          <span class="skill-pill sound-hover" data-skill="freertos"><i class="fas fa-microchip"></i> FreeRTOS</span>
-
-                          <span class="skill-pill sound-hover" data-skill="fsm"><i class="fas fa-sitemap"></i> FSM Firmware</span>
-
-                          <span class="skill-pill sound-hover" data-skill="gsm-gps"><i class="fas fa-satellite"></i> SIM800L Telemetry (Gsm/Gps)</span>
-
-                    </div>
-
-                </div>
-
-
-
-                <div class="skill-category-card">
-
-                    <div class="category-title"><i class="fas fa-tools"></i> Tools, Cloud &amp; DevOps</div>
-
-                    <div class="pill-group">
-
-                                                <span class="skill-pill sound-hover" data-skill="db-security"><i class="fas fa-shield-alt"></i> Database Security</span>
-
-                        <span class="skill-pill sound-hover" data-skill="jwt-auth"><i class="fas fa-key"></i> JWT / OAuth</span>
-
-                        <span class="skill-pill sound-hover" data-skill="linux"><i class="fab fa-linux"></i> Linux</span>
-
-                        <span class="skill-pill sound-hover" data-skill="docker"><i class="fab fa-docker"></i> Docker</span>
-
-                        <span class="skill-pill sound-hover" data-skill="git"><i class="fab fa-git-alt"></i> Git</span>
-
-                        <span class="skill-pill sound-hover" data-skill="github"><i class="fab fa-github"></i> GitHub</span>
-
-                        <span class="skill-pill sound-hover" data-skill="vercel"><i class="fas fa-cloud"></i> Vercel</span>
-
-                        <span class="skill-pill sound-hover" data-skill="postman"><i class="fas fa-paper-plane"></i> Postman</span>
-
-                          <span class="skill-pill sound-hover" data-skill="sqlite"><i class="fas fa-search"></i> SQLite (FTS5)</span>
-
-                          <span class="skill-pill sound-hover" data-skill="cicd"><i class="fas fa-sync-alt"></i> GitHub Actions (CI/CD)</span>
-
-                    </div>
-
-                </div>
-
-
-
-            </div>
-
+        <section class="skills" aria-labelledby="skills-title">
+            <h2 class="sr" id="skills-title">Skills</h2>
+            <ul class="skill-row">
+                    <li>Python</li>
+                    <li>TypeScript</li>
+                    <li>JavaScript</li>
+                    <li>React</li>
+                    <li>Next.js</li>
+                    <li>Node.js</li>
+                    <li>FastAPI</li>
+                    <li>SQL</li>
+                    <li>Three.js</li>
+            </ul>
+            <ul class="skill-row">
+                    <li>C++</li>
+                    <li>ESP32</li>
+                    <li>Arduino</li>
+                    <li>Sensors</li>
+                    <li>FreeRTOS</li>
+                    <li>GSM and GPS</li>
+                    <li>Linux</li>
+                    <li>Docker</li>
+                    <li>Firebase</li>
+            </ul>
         </section>
 
-
-
-        <!-- ========================================================
-
-             🟢 SECTION 3: ACHIEVEMENTS & MILESTONES (Hackathon & Certificates)
-
-             - Smart India Hackathon (SIH) Participant
-
-             - Competitive Programming & Problem Solving (C/C++)
-
-             - Technical Certifications & Badges
-
-             - B.Tech CSE (AI & ML) at Axis Institute
-
-             ======================================================== -->
-
-        <section class="section achievements-section" id="achievements">
-
-            <div class="section-header">
-
-                <h2 class="section-title">Achievements</h2>
-
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="contact-intro">
+                <h2 id="contact-title">Let’s connect.</h2>
+                <p class="contact-links"><a href="https://www.linkedin.com/in/arpit-yadav-944983309/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="https://github.com/arpityadav626" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="assets/Arpit_Yadav_Resume_Latest.pdf" target="_blank" rel="noopener noreferrer">Resume</a></p>
             </div>
-
-
-
-            <div class="achievements-container">
-
-                <div class="achievement-item">
-
-                    <div class="achieve-icon"><i class="fas fa-trophy"></i></div>
-
-                    <div class="achieve-content">
-
-                        <h3>Smart India Hackathon (SIH) 2026: Hardware Edition</h3>
-
-                        <p>Engineered an end-to-end ESP32 Smart Helmet telemetry and ignition-interlock prototype for road safety innovation and real-time crash response.</p>
-
-                        <div class="achieve-links">
-
-                            <a href="assets/sih-certificate.jpg" target="_blank" class="achieve-link sound-hover"><i class="fas fa-certificate"></i> View Certificate ↗</a>
-
-                        </div>
-
-                    </div>
-
+            <form class="contact-form" action="https://formspree.io/f/moevgzjw" method="POST">
+                <label>Name <input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+                <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+                <label>Message <textarea name="message" rows="3" minlength="10" maxlength="3000" required></textarea></label>
+                <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <div class="send">
+                    <button type="submit">Send message</button>
+                    <p class="form-status" role="status"></p>
                 </div>
-
-                <div class="achievement-item">
-
-                    <div class="achieve-icon"><i class="fas fa-graduation-cap"></i></div>
-
-                    <div class="achieve-content">
-
-                        <h3>B.Tech in Computer Science &amp; Engineering (AI &amp; ML)</h3>
-
-                        <p>Undergraduate degree at <strong>Axis Institute of Technology and Management, Kanpur</strong> (Cohort: 2025 - 2029). Focus: Embedded Telemetry, Distributed Web Systems &amp; Database Security.</p>
-
-                        <div class="achieve-links">
-
-                            <span class="achieve-link sound-hover" style="cursor:default;"><i class="fas fa-university"></i> Axis Institute, Kanpur</span>
-
-                        </div>
-
-                    </div>
-
+            </form>
+            <!-- A cable hangs from the full stop above. Carry its plug to the box, or press it, to switch the page on -->
+            <div class="bench">
+                <svg class="lead" aria-hidden="true"><path class="lead-base"/><path class="lead-live" pathLength="1"/><circle class="lead-head" r="6"/></svg>
+                <button type="button" class="plug" aria-pressed="false" aria-label="Plug the cable into the box">
+                    <svg viewBox="0 0 100 50" aria-hidden="true">
+                        <path class="plug-pins" d="M70 12h24a3 3 0 0 1 0 6H70zM70 32h24a3 3 0 0 1 0 6H70z"/>
+                        <path class="plug-body" d="M3 19h4v12H3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM9 17h5v16H9zM16 15h5v20h-5zM32 5h34v40H32a9 9 0 0 1-9-9V14a9 9 0 0 1 9-9z"/>
+                        <path class="plug-face" d="M65 3h5a2 2 0 0 1 2 2v40a2 2 0 0 1-2 2h-5z"/>
+                        <path class="plug-grip" d="M37 17v16M44.5 17v16M52 17v16"/>
+                    </svg>
+                </button>
+                <div class="box" aria-hidden="true">
+                    <svg viewBox="0 0 116 124">
+                        <g class="box-sparks"><path d="M-7 30l-6-13"/><path d="M-20 34l-14-9"/><path d="M4 26l4-14"/><path d="M-7 88l-6 13"/><path d="M-20 84l-14 9"/><path d="M4 92l4 14"/></g>
+                        <path class="box-dark" d="M28 114h14v7a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3zM84 114h14v7a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3zM5 33h12v52H5a4 4 0 0 1-4-4V37a4 4 0 0 1 4-4z"/>
+                        <path class="box-slots" d="M1 45h8v8H1zM1 65h8v8H1z"/>
+                        <rect class="box-body" x="14" y="3" width="99" height="112" rx="17"/>
+                        <circle class="box-led" cx="97" cy="19" r="4.5"/>
+                        <g class="face face-asleep"><path d="M42 54q6.500 5.500 13 0M73 54q6.500 5.500 13 0M60 74h8"/></g>
+                        <g class="face face-awake"><g class="box-eyes"><circle cx="48.500" cy="54" r="5"/><circle cx="79.500" cy="54" r="5"/></g><circle class="box-mouth" cx="64" cy="75" r="4.500"/></g>
+                        <g class="face face-happy"><path d="M41 58q7.500-12 15 0M72 58q7.500-12 15 0"/><path class="box-smile" d="M50 70q14 15 28 0"/><ellipse class="box-song" cx="64" cy="76" rx="6" ry="7.500"/></g>
+                    </svg>
                 </div>
-
-                <div class="achievement-item">
-
-                    <div class="achieve-icon"><i class="fas fa-code"></i></div>
-
-                    <div class="achieve-content">
-
-                        <h4>Competitive Programming Problem Solving (LeetCode &amp; GFG)</h4>
-
-                        <p>Solved <strong>250+ algorithmic problems</strong> across <strong>LeetCode</strong> and <strong>GeeksforGeeks</strong>; earned official certification in the <strong>GeeksforGeeks Code Catalyst</strong> coding contest.</p>
-
-                        <div class="achieve-links">
-
-                            <a href="https://leetcode.com/u/arpityadav626/" target="_blank" rel="noopener noreferrer" class="achieve-link sound-hover"><i class="fas fa-code"></i> LeetCode Profile (250+ Solved) ↗</a>
-
-                            <span class="achieve-link sound-hover" style="cursor:default;"><i class="fas fa-certificate"></i> GFG Code Catalyst Certified</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="achievement-item">
-
-                    <div class="achieve-icon"><i class="fas fa-shield-alt"></i></div>
-
-                    <div class="achieve-content">
-
-                        <h3>Cybersuraksha Training &amp; Systems Defense (C3i Hub)</h3>
-
-                        <p>Completed the intensive <strong>Cybersuraksha Training Program</strong> hosted by <strong>C3i Hub</strong>, covering foundational network defense, system audits, and vulnerability mitigation.</p>
-
-                        <div class="achieve-links">
-
-                            <span class="achieve-link sound-hover" style="cursor:default;"><i class="fas fa-shield-alt"></i> C3i Hub Certified</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="achievement-item">
-
-                    <div class="achieve-icon"><i class="fas fa-database"></i></div>
-
-                    <div class="achieve-content">
-
-                        <h4>MongoDB Certified Developer Credentials</h4>
-
-                        <p>Earned verified digital badges on <strong>Credly</strong> for <strong>MongoDB Database Security</strong> and <strong>Student Basics</strong>, mastering NoSQL schema design and access security.</p>
-
-                        <div class="achieve-links">
-
-                            <span class="achieve-link sound-hover" style="cursor:default;"><i class="fas fa-award"></i> Credly Verified Security Badge</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="achievement-item">
-
-                    <div class="achieve-icon"><i class="fas fa-running"></i></div>
-
-                    <div class="achieve-content">
-
-                        <h4>Hackathons &amp; Competitive Athletics</h4>
-
-                        <p>Registered participant in <strong>Axis HackSprint 2.0</strong> and sprint competitor in the <strong>INFINITO 2K26</strong> sports meet, balancing high-impact software engineering with athletics.</p>
-
-                        <div class="achieve-links">
-
-                            <span class="achieve-link sound-hover" style="cursor:default;"><i class="fas fa-medal"></i> Axis HackSprint &amp; INFINITO 2K26</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+                <p class="bench-note">Plug me in</p>
+                <button type="button" class="sound" role="switch" aria-checked="true" hidden>Sound <span aria-hidden="true">on</span></button>
             </div>
-
         </section>
-
-
-
-        <!-- ========================================================
-
-             🟢 SECTION 4: CONTACT ME (Email, Social Handles & Form)
-
-             - Direct Email & Location (Kanpur, UP)
-
-             - Social Links (LinkedIn, GitHub)
-
-             - Formspree Contact Form
-
-             ======================================================== -->
-
-        <section class="section contact-section" id="contact">
-
-            <div class="section-header">
-
-                <h2 class="section-title">Get In Touch</h2>
-
-                <p class="section-desc">Have a project idea, opportunity, or simply want to connect?</p>
-
-            </div>
-
-
-
-            <div class="contact-grid">
-
-                <div class="contact-card">
-
-                    <h3>Contact Details</h3>
-
-                    <p>Feel free to reach out directly through email or socials:</p>
-
-
-
-                    <div class="contact-detail-row">
-
-                        <i class="fas fa-envelope"></i>
-
-                        <div>
-
-                            <span class="label">Direct Email</span>
-
-                            <div class="email-copy-wrap">
-
-                                <a href="mailto:arpityadav6794@gmail.com" class="val sound-hover">arpityadav6794@gmail.com</a>
-
-                                <button type="button" class="copy-email-btn sound-hover" id="copy-email-btn" title="Copy email address" aria-label="Copy email address">
-
-                                    <i class="far fa-copy" id="copy-email-icon"></i>
-
-                                    <span class="copy-toast-bubble" id="copy-toast-bubble">Copied!</span>
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="contact-detail-row">
-
-                        <i class="fas fa-map-marker-alt"></i>
-
-                        <div>
-
-                            <span class="label">Location</span>
-
-                            <span class="val">Kanpur, Uttar Pradesh, India</span>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="contact-detail-row">
-
-                        <i class="fas fa-link"></i>
-
-                        <div>
-
-                            <span class="label">Social Handles</span>
-
-                            <div class="social-links-inline">
-
-                                <a href="https://www.linkedin.com/in/arpit-yadav-944983309/" target="_blank" class="sound-hover">LinkedIn ↗</a>
-
-                                <a href="https://github.com/arpityadav626" target="_blank" class="sound-hover">GitHub ↗</a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                <form class="contact-form" id="contact-form" action="https://formspree.io/f/moevgzjw" method="POST">
-
-                    <div class="form-group smooth-input-container">
-
-                        <input type="text" id="name" name="name" class="smooth-input" placeholder="Your Name" required spellcheck="false">
-
-                        <span class="smooth-measure-span" aria-hidden="true"></span>
-
-                        <div class="smooth-caret" aria-hidden="true"></div>
-
-                    </div>
-
-                    <div class="form-group smooth-input-container">
-
-                        <input type="text" id="email" name="email" class="smooth-input" placeholder="Your Email Address" required spellcheck="false" inputmode="email" autocomplete="email">
-
-                        <span class="smooth-measure-span" aria-hidden="true"></span>
-
-                        <div class="smooth-caret" aria-hidden="true"></div>
-
-                    </div>
-
-                    <div class="form-group smooth-input-container smooth-textarea-container">
-
-                        <textarea id="message" name="message" class="smooth-input" rows="5" placeholder="Your Message..." required spellcheck="false"></textarea>
-
-                        <span class="smooth-measure-span" aria-hidden="true"></span>
-
-                        <div class="smooth-caret" aria-hidden="true"></div>
-
-                    </div>
-
-                    <button type="submit" id="submit-btn" class="btn btn-primary btn-submit sound-hover ripple-btn">
-
-                        <span>Send Message</span> <i class="fas fa-paper-plane"></i>
-
-                    </button>
-
-                    <p id="form-msg" class="form-msg"></p>
-
-                </form>
-
-            </div>
-
-        </section>
-
     </main>
 
+    <footer class="site-footer"><p>© 2026 Arpit Yadav</p><a href="#top">Back to start</a></footer>
 
-
-    <!-- ========================================================
-
-         🟢 SECTION 8: FOOTER (Copyright notice aur Back to Top button)
-
-         ======================================================== -->
-
-    <footer class="footer">
-
-        <div class="footer-content">
-
-            <p>&copy; 2026 <strong>Arpit Yadav</strong>. Built with precision and semantic code. </p>
-
-            <a href="#home" class="back-top sound-hover">Back to top ↑</a>
-
+    <dialog class="case" id="smart-helmet" aria-labelledby="smart-helmet-title">
+        <div class="case-bar">
+            <span>Smart Rider</span>
+            <button type="button" class="case-close">Close</button>
         </div>
-
-    </footer>
-
-
-
-    <!-- ========================================================
-
-         🟢 SECTION 9: PROJECT DETAILS POPUP MODAL
-
-         (Jab user kisi project par "Details" button dabata hai, 
-
-          to ye popup window khulti hai. Iska pura content
-
-          script.js ke projectDetailsData se dynamically load hota hai)
-
-         ======================================================== -->
-
-    <div id="project-modal" class="project-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project Details">
-
-        <div class="modal-dialog-container">
-
-            <!-- Sleek Corner Integrated Close Button - Nestled symmetrically into the 24px corner curve -->
-
-            <button class="modal-corner-close-btn sound-hover" id="modal-close-btn" aria-label="Close details modal" title="Close (ESC)">
-
-                <i class="fas fa-times"></i>
-
-            </button>
-
-            <div class="project-modal-card" id="project-modal-card" data-lenis-prevent>
-
-                <!-- Integrated Subtle Gradient Reading Progress Bar -->
-
-                <div class="modal-scroll-progress-bar" id="modal-scroll-bar"></div>
-
-                <div id="modal-dynamic-content" class="modal-body-content">
-
-                    <!-- Populated dynamically with staggered cascade animations -->
-
-                </div>
-
+        <article class="case-body">
+            <h2 id="smart-helmet-title" tabindex="-1">Smart Rider</h2>
+            <p class="case-lead">A two-part road-safety prototype: one ESP32 in the helmet, one on the bike. If the helmet is off, or the alcohol sensor reads too high, the ignition relay stays open.</p>
+            <p class="case-links"><a href="assets/sih-certificate.jpg" target="_blank" rel="noopener noreferrer">Certificate</a></p>
+            <div class="case-media">
+                <img class="case-image" src="assets/smart-rider.webp" width="1428" height="900" alt="Concept image: a carbon black helmet with an orange cable plugged into its side" loading="lazy" decoding="async">
             </div>
+            <p class="case-note">Concept image</p>
+            <div class="case-columns">
+                <dl>
+                    <div><dt>Made for</dt><dd>Smart India Hackathon 2026, internal round at Axis Institute</dd></div>
+                    <div><dt>My part</dt><dd>Concept, splitting the system into helmet and bike units, sensor evaluation and interlock logic</dd></div>
+                    <div><dt>Team</dt><dd>Team Smart Rider</dd></div>
+                    <div><dt>Status</dt><dd>Concept and test bench</dd></div>
+                    <div><dt>Built with</dt><dd>ESP32, Embedded C++, MQ-3, MPU6050, GSM, GPS</dd></div>
+                </dl>
+                <div>
+                    <h3>How it works</h3>
+                    <ul>
+                        <li>A pressure sensor confirms the helmet is being worn.</li>
+                        <li>An MQ-3 sensor samples the rider’s breath for alcohol.</li>
+                        <li>An MPU6050 motion sensor watches for hard impacts and tilt.</li>
+                        <li>The helmet reports to the bike over a 433 MHz radio link, and the bike decides whether the engine may start.</li>
+                        <li>After a crash, a 10-second buzzer gives the rider time to cancel. If they don’t, the bike sends its GPS position by SMS.</li>
+                    </ul>
+                </div>
+            </div>
+            <a class="case-next" href="#chronofact"><span>Next project</span> <strong>ChronoFact</strong></a>
+        </article>
+    </dialog>
 
+    <dialog class="case" id="chronofact" aria-labelledby="chronofact-title">
+        <div class="case-bar">
+            <span>ChronoFact</span>
+            <button type="button" class="case-close">Close</button>
         </div>
+        <article class="case-body">
+            <h2 id="chronofact-title" tabindex="-1">ChronoFact</h2>
+            <p class="case-lead">A workbench for investigators. Every chat, email and server log is hashed on the way in, placed on one timeline, and exported with a certificate drafted for Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023.</p>
+            <p class="case-links"><a href="https://arpityadav626.github.io/chronofact/" target="_blank" rel="noopener noreferrer">Live demo</a> <a href="https://youtu.be/J8VqyTlGd5w" target="_blank" rel="noopener noreferrer">Video</a> <a href="https://github.com/arpityadav626/chronofact" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            <div class="case-media">
+                <img class="case-image" src="assets/chronofact.webp" width="1428" height="900" alt="Concept image: a closed black book with one orange page, sealed by an orange cable" loading="lazy" decoding="async">
+                <button type="button" class="case-play" data-video="J8VqyTlGd5w" aria-label="Play the ChronoFact video">Play video</button>
+            </div>
+            <p class="case-note">Concept image</p>
+            <div class="case-columns">
+                <dl>
+                    <div><dt>Role</dt><dd>Design and full-stack build</dd></div>
+                    <div><dt>Status</dt><dd>Live demo, loaded with synthetic evidence</dd></div>
+                    <div><dt>Built with</dt><dd>React, Node.js, Express, Python, SHA-256, Merkle trees</dd></div>
+                </dl>
+                <div>
+                    <h3>How it works</h3>
+                    <ul>
+                        <li>Files are hashed with SHA-256 and SHA3-512 in 64 KB chunks and added to a Merkle tree, so a changed record no longer matches.</li>
+                        <li>Events from different sources are ordered on one timeline, with a correction for clocks that disagree.</li>
+                        <li>Location records are compared with statements to surface conflicts.</li>
+                        <li>The export bundles the evidence, its proofs and the certificate into one archive.</li>
+                    </ul>
+                </div>
+            </div>
+            <a class="case-next" href="#smart-kitchen"><span>Next project</span> <strong>Smart Kitchen</strong></a>
+        </article>
+    </dialog>
 
-    </div>
-
-
-
-    
-
-
-
-    <script src="assets/three.min.js"></script>
-
-    <script src="assets/lenis.min.js"></script>
-
-    <script src="assets/gsap.min.js"></script>
-
-    <script src="assets/ScrollTrigger.min.js"></script>
-
-    <script src="script.js?v=2026.25"></script>
+    <dialog class="case" id="smart-kitchen" aria-labelledby="smart-kitchen-title">
+        <div class="case-bar">
+            <span>Smart Kitchen</span>
+            <button type="button" class="case-close">Close</button>
+        </div>
+        <article class="case-body">
+            <h2 id="smart-kitchen-title" tabindex="-1">Smart Kitchen</h2>
+            <p class="case-lead">An 18 × 15 inch working kitchen model on an Arduino Uno. It senses gas, smoke, flame and heat, then acts without waiting for anyone, while a 3D twin in the browser shows the same state.</p>
+            <p class="case-links"><a href="https://arpityadav626.github.io/smart-kitchen/" target="_blank" rel="noopener noreferrer">Live 3D twin</a> <a href="https://youtu.be/pivb5MaotJo" target="_blank" rel="noopener noreferrer">Video</a> <a href="https://github.com/arpityadav626/smart-kitchen" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+            <div class="case-media">
+                <img class="case-image" src="assets/smart-kitchen.webp" width="1428" height="900" alt="Concept image: a small black model kitchen with one glowing burner, plugged into an orange cable" loading="lazy" decoding="async">
+                <button type="button" class="case-play" data-video="pivb5MaotJo" aria-label="Play the Smart Kitchen video">Play video</button>
+            </div>
+            <p class="case-note">Concept image</p>
+            <div class="case-columns">
+                <dl>
+                    <div><dt>Made for</dt><dd>B.Tech mini project, Axis Institute</dd></div>
+                    <div><dt>My part</dt><dd>Embedded hardware and system design</dd></div>
+                    <div><dt>Team</dt><dd>With Divyansh Jaiswal and Abhay Upadhyay, guided by Ms. Shrestha Misra</dd></div>
+                    <div><dt>Status</dt><dd>Working prototype</dd></div>
+                    <div><dt>Built with</dt><dd>Arduino Uno, C++, MQ-2, DHT11, Python, Three.js</dd></div>
+                </dl>
+                <div>
+                    <h3>How it works</h3>
+                    <ul>
+                        <li>Gas or smoke above the calibrated threshold starts the exhaust fan and alarm.</li>
+                        <li>A flame triggers the water pump. The fan is locked off at the same time, so it can’t feed the fire.</li>
+                        <li>The gas sensor idles at 350–400 counts and trips at 600, which keeps humidity from setting it off.</li>
+                        <li>Extra capacitors on the power line stopped relay noise from freezing the display.</li>
+                        <li>The whole system ran for 60 minutes on one USB power bank.</li>
+                    </ul>
+                </div>
+            </div>
+            <a class="case-next" href="#smart-helmet"><span>Next project</span> <strong>Smart Rider</strong></a>
+        </article>
+    </dialog>
 
 </body>
-
 </html>

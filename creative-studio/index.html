@@ -2,6 +2,7 @@
 <html lang="en" data-mode="light">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/; img-src 'self' data: blob: https:; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arpit's Creative Lab — Interactive Sandbox &amp; Experiments</title>
     
@@ -21,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
     
     <!-- Standalone Studio Stylesheet -->
     <link rel="stylesheet" href="style.css?v=2.5">
@@ -514,14 +515,14 @@
                     </p>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn-secondary" onclick="exportCreationsJSON()">
+                    <button class="btn-secondary" data-studio="export">
                         <i class="fas fa-download"></i> Export JSON
                     </button>
                     <label class="btn-secondary" style="cursor:pointer;">
                         <i class="fas fa-file-import"></i> Import JSON
-                        <input type="file" accept=".json" style="display:none;" onchange="importCreationsJSON(this)">
+                        <input type="file" accept=".json" style="display:none;" data-studio="import">
                     </label>
-                    <button class="btn-upload-trigger" onclick="openUploadModal()">
+                    <button class="btn-upload-trigger" data-studio="open">
                         <i class="fas fa-plus"></i> Upload Creation
                     </button>
                 </div>
@@ -536,7 +537,7 @@
                     <p class="empty-desc">
                         Ready to showcase your new creative experiments? Click the button below to upload a canvas shader, mini-game, UI component, or embedded prototype!
                     </p>
-                    <button class="btn-upload-trigger" onclick="openUploadModal()">
+                    <button class="btn-upload-trigger" data-studio="open">
                         <i class="fas fa-plus"></i> Upload Your First Creation
                     </button>
                 </div>
@@ -614,7 +615,7 @@
                 </div>
 
                 <div class="form-actions">
-                    <button type="button" class="btn-secondary" onclick="closeUploadModal()">Cancel</button>
+                    <button type="button" class="btn-secondary" data-studio="close">Cancel</button>
                     <button type="submit" class="btn-upload-trigger">
                         <i class="fas fa-check"></i> Publish to Lab
                     </button>
@@ -747,6 +748,6 @@
     </footer>
 
     <!-- Standalone Script -->
-    <script src="script.js?v=2.5"></script>
+    <script src="script.js?v=2.6"></script>
 </body>
 </html>

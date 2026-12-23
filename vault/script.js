@@ -14,6 +14,12 @@
 (function () {
     'use strict';
 
+    // GitHub Pages can't send a "no frames" header, so the vault refuses to open inside another page
+    if (window.top !== window.self) {
+        document.body.replaceChildren();
+        return;
+    }
+
     // ------------------------------------------------------------------
     // PRODUCTION LOG SANITIZER (Prevents accidental token/key/data leaks)
     // ------------------------------------------------------------------

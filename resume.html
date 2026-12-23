@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arpit Yadav — Resume | Full Stack Developer & AI/IoT Engineer</title>
     
@@ -12,438 +13,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="shortcut icon" href="favicon.ico">
     
-    <!-- Google Fonts & Font Awesome Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary-dark: #090d16;
-            --accent-warm: #ea580c;
-            --accent-blue: #0284c7;
-            --text-dark: #0f172a;
-            --text-muted: #475569;
-            --sidebar-bg: #f8fafc;
-            --border-light: #cbd5e1;
-            --border-subtle: #e2e8f0;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-        }
-
-        @page {
-            size: A4 portrait;
-            margin: 8mm 10mm;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            color: var(--text-dark);
-            background: #0b0f19;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 24px 16px 40px;
-        }
-
-        /* Top Action Bar (Hidden in Print) */
-        .top-action-bar {
-            width: 100%;
-            max-width: 210mm;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding: 12px 20px;
-            background: rgba(18, 24, 38, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .bar-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .bar-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            transition: color 0.2s ease;
-        }
-
-        .bar-link:hover {
-            color: #ffffff;
-        }
-
-        .bar-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 8px 16px;
-            font-size: 12.5px;
-            font-weight: 700;
-            border-radius: 8px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: none;
-        }
-
-        .btn-primary-action {
-            background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
-        }
-
-        .btn-primary-action:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(234, 88, 12, 0.45);
-        }
-
-        .btn-outline-action {
-            background: rgba(255, 255, 255, 0.05);
-            color: #cbd5e1;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .btn-outline-action:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-        }
-
-        /* Standard A4 Paper Container */
-        .resume-page {
-            width: 210mm;
-            min-height: 297mm;
-            background: #ffffff;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            position: relative;
-            padding: 32px 36px;
-            color: #1e293b;
-        }
-
-        /* Header Section */
-        .header {
-            text-align: center;
-            border-bottom: 2px solid #0f172a;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-        }
-
-        .header h1 {
-            font-size: 27px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            color: #090d16;
-            text-transform: uppercase;
-            margin-bottom: 3px;
-        }
-
-        .header-subtitle {
-            font-size: 13px;
-            font-weight: 700;
-            color: #ea580c;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .header-contact {
-            font-size: 11px;
-            color: #475569;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px 12px;
-            font-weight: 500;
-        }
-
-        .header-contact a {
-            color: #0284c7;
-            text-decoration: none;
-            transition: color 0.15s ease;
-        }
-
-        .header-contact a:hover {
-            color: #ea580c;
-            text-decoration: underline;
-        }
-
-        .contact-sep {
-            color: #cbd5e1;
-        }
-
-        /* Section Styling */
-        .section {
-            margin-bottom: 13px;
-        }
-
-        .section-title {
-            font-size: 11.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: #090d16;
-            border-bottom: 1.5px solid #0f172a;
-            padding-bottom: 2px;
-            margin-bottom: 7px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* Professional Summary */
-        .summary-text {
-            font-size: 10.5px;
-            line-height: 1.5;
-            color: #334155;
-            text-align: justify;
-        }
-
-        /* Technical Skills Table/Grid */
-        .skills-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            font-size: 10.5px;
-        }
-
-        .skill-row {
-            display: grid;
-            grid-template-columns: 145px 1fr;
-            line-height: 1.45;
-        }
-
-        .skill-label {
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .skill-values {
-            color: #334155;
-        }
-
-        /* Technical Projects */
-        .project-block {
-            margin-bottom: 9px;
-        }
-
-        .project-block:last-child {
-            margin-bottom: 0;
-        }
-
-        .project-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-bottom: 1px;
-        }
-
-        .project-name-wrap {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #090d16;
-        }
-
-        .project-links {
-            font-weight: 600;
-            font-size: 10px;
-        }
-
-        .project-links a {
-            color: #0284c7;
-            text-decoration: none;
-            margin: 0 2px;
-        }
-
-        .project-links a:hover {
-            text-decoration: underline;
-        }
-
-        .project-tech {
-            font-size: 10px;
-            font-weight: 700;
-            color: #475569;
-            font-family: 'Space Mono', monospace;
-            text-align: right;
-        }
-
-        .project-subtitle {
-            font-size: 10.5px;
-            font-style: italic;
-            font-weight: 600;
-            color: #ea580c;
-            margin-bottom: 3px;
-        }
-
-        .project-bullets {
-            list-style: disc;
-            padding-left: 17px;
-            font-size: 10px;
-            line-height: 1.45;
-            color: #334155;
-        }
-
-        .project-bullets li {
-            margin-bottom: 2px;
-            text-align: justify;
-        }
-
-        .project-bullets strong {
-            color: #0f172a;
-        }
-
-        /* Education */
-        .edu-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            font-size: 11px;
-            margin-bottom: 2px;
-        }
-
-        .edu-inst {
-            font-weight: 700;
-            color: #090d16;
-        }
-
-        .edu-date {
-            font-weight: 600;
-            color: #475569;
-            font-size: 10px;
-            font-family: 'Space Mono', monospace;
-        }
-
-        .edu-degree {
-            font-size: 10.5px;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 2px;
-        }
-
-        .edu-courses {
-            font-size: 10px;
-            color: #475569;
-            line-height: 1.4;
-        }
-
-        .edu-courses strong {
-            color: #0f172a;
-        }
-
-        /* Honors & Achievements */
-        .honors-list {
-            list-style: disc;
-            padding-left: 17px;
-            font-size: 10px;
-            line-height: 1.45;
-            color: #334155;
-        }
-
-        .honors-list li {
-            margin-bottom: 3px;
-            text-align: justify;
-        }
-
-        .honors-list strong {
-            color: #0f172a;
-        }
-
-        .honors-list a {
-            color: #0284c7;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .honors-list a:hover {
-            text-decoration: underline;
-        }
-
-        /* Print Media Styles */
-        @media print {
-            body {
-                background: #ffffff;
-                padding: 0;
-                margin: 0;
-            }
-
-            .top-action-bar {
-                display: none !important;
-            }
-
-            .resume-page {
-                box-shadow: none;
-                width: 100%;
-                min-height: auto;
-                padding: 0;
-                margin: 0;
-            }
-        }
-
-        /* Mobile Viewport Adaptation */
-        @media (max-width: 820px) {
-            body {
-                padding: 12px;
-            }
-
-            .resume-page {
-                width: 100%;
-                padding: 24px 18px;
-            }
-
-            .skill-row {
-                grid-template-columns: 1fr;
-                gap: 2px;
-                margin-bottom: 6px;
-            }
-
-            .project-head {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .project-tech {
-                text-align: left;
-                margin-top: 2px;
-            }
-
-            .edu-row {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="resume.css?v=2026.46">
+    <script src="resume.js?v=2026.46" defer></script>
 </head>
 <body>
 
@@ -451,15 +22,15 @@
     <div class="top-action-bar">
         <div class="bar-left">
             <a href="https://arpity.me" class="bar-link">
-                <i class="fas fa-arrow-left"></i> Back to Portfolio (arpity.me)
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500L4.500 12l6.500 6.500"/></svg> Back to Portfolio (arpity.me)
             </a>
         </div>
         <div class="bar-actions">
-            <button onclick="window.print()" class="btn-action btn-outline-action">
-                <i class="fas fa-print"></i> Print / Save PDF
+            <button type="button" class="btn-action btn-outline-action print-button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H3.500V9h17v8H17M7 14h10v7H7z"/></svg> Print / Save PDF
             </button>
             <a href="assets/Arpit_Yadav_Resume_Latest.pdf?v=2026.1" download="Arpit_Yadav_Resume.pdf" class="btn-action btn-primary-action">
-                <i class="fas fa-download"></i> Download Official PDF
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg> Download Official PDF
             </a>
         </div>
     </div>
@@ -478,11 +49,11 @@
                 <span class="contact-sep">|</span>
                 <span>+91 6387834374</span>
                 <span class="contact-sep">|</span>
-                <a href="https://arpit-fun.web.app" target="_blank">arpit-fun.web.app</a>
+                <a href="https://arpit-fun.web.app" target="_blank" rel="noopener noreferrer">arpit-fun.web.app</a>
                 <span class="contact-sep">|</span>
-                <a href="https://github.com/arpityadav626" target="_blank">github.com/arpityadav626</a>
+                <a href="https://github.com/arpityadav626" target="_blank" rel="noopener noreferrer">github.com/arpityadav626</a>
                 <span class="contact-sep">|</span>
-                <a href="https://linkedin.com/in/arpit-yadav" target="_blank">linkedin.com/in/arpit-yadav</a>
+                <a href="https://www.linkedin.com/in/arpit-yadav-944983309/" target="_blank" rel="noopener noreferrer">linkedin.com/in/arpit-yadav</a>
             </div>
         </header>
 
@@ -534,7 +105,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         Smart Helmet - IoT Road Safety &amp; Accident Mitigation System
-                        <span class="project-links">[ <a href="assets/smart-helmet-prototype.jpg" target="_blank">Prototype</a> | <a href="assets/sih-certificate.jpg" target="_blank">SIH Certificate</a> ]</span>
+                        <span class="project-links">[ <a href="assets/smart-helmet-prototype.jpg" target="_blank" rel="noopener noreferrer">Prototype</a> | <a href="assets/sih-certificate.jpg" target="_blank" rel="noopener noreferrer">SIH Certificate</a> ]</span>
                     </div>
                     <div class="project-tech">Arduino/ESP32, MQ-3 Sensor, C++, GSM/GPS</div>
                 </div>
@@ -550,7 +121,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         Smart Kitchen Safety &amp; Automation (Embedded IoT Prototype)
-                        <span class="project-links">[ <a href="https://arpityadav626.github.io/smart-kitchen/" target="_blank">Live Demo</a> | <a href="https://github.com/arpityadav626/smart-kitchen" target="_blank">GitHub</a> ]</span>
+                        <span class="project-links">[ <a href="https://arpityadav626.github.io/smart-kitchen/" target="_blank" rel="noopener noreferrer">Live Demo</a> | <a href="https://github.com/arpityadav626/smart-kitchen" target="_blank" rel="noopener noreferrer">GitHub</a> ]</span>
                     </div>
                     <div class="project-tech">Embedded C++, Arduino Uno, Python (FastAPI), GSM</div>
                 </div>
@@ -567,7 +138,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         CHRONOFACT - Digital Forensic Investigation Workbench
-                        <span class="project-links">[ <a href="https://arpityadav626.github.io/chronofact/" target="_blank">Live Demo</a> | <a href="https://youtu.be/J8VqyTlGd5w" target="_blank">Video Walkthrough</a> | <a href="https://github.com/arpityadav626/chronofact" target="_blank">GitHub</a> ]</span>
+                        <span class="project-links">[ <a href="https://arpityadav626.github.io/chronofact/" target="_blank" rel="noopener noreferrer">Live Demo</a> | <a href="https://youtu.be/J8VqyTlGd5w" target="_blank" rel="noopener noreferrer">Video Walkthrough</a> | <a href="https://github.com/arpityadav626/chronofact" target="_blank" rel="noopener noreferrer">GitHub</a> ]</span>
                     </div>
                     <div class="project-tech">Python, FastAPI, SQLite FTS5, SHA-256, AST</div>
                 </div>
@@ -584,13 +155,13 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         Developer Portfolio Architecture (arpity.me)
-                        <span class="project-links">[ <a href="https://arpity.me" target="_blank">Live Site</a> | <a href="https://github.com/arpityadav626/arpityadav626.github.io" target="_blank">GitHub</a> ]</span>
+                        <span class="project-links">[ <a href="https://arpity.me" target="_blank" rel="noopener noreferrer">Live Site</a> | <a href="https://github.com/arpityadav626/arpityadav626.github.io" target="_blank" rel="noopener noreferrer">GitHub</a> ]</span>
                     </div>
-                    <div class="project-tech">Semantic HTML5, Vanilla JavaScript, Web Audio API, Modern CSS</div>
+                    <div class="project-tech">Semantic HTML5, Vanilla JavaScript, SVG, Modern CSS</div>
                 </div>
-                <div class="project-subtitle">High-Performance Personal Architecture with Custom Procedural Audio Synthesis</div>
+                <div class="project-subtitle">Portfolio on a Swinging Wire with Custom Physics and No Third-Party Code</div>
                 <ul class="project-bullets">
-                    <li><strong>Web Audio Synthesizer:</strong> Crafted custom procedural frequency synthesis via Web Audio API (<code>AudioContext</code>) for non-blocking haptic audio feedback with brickwall compressor limiter.</li>
+                    <li><strong>Custom Physics Engine:</strong> Spring and rope physics written from scratch in vanilla JavaScript: letters and project photos swing from an SVG wire, and visitors can drag a cable and plug it in. The loop sleeps when nothing moves, so an idle page uses almost no CPU. Strict Content Security Policy with Trusted Types.</li>
                     <li><strong>Custom Branding &amp; Zero-Shift UI:</strong> Designed bespoke AY cyber monogram favicon suite, zero-layout-shift responsive layouts across mobile/desktop, and configured custom domain with automated SSL.</li>
                 </ul>
             </div>
@@ -600,7 +171,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         AI HUB (arpit-fun.web.app) - 3D Discovery Station &amp; Media Suite
-                        <span class="project-links">[ <a href="https://arpit-fun.web.app/" target="_blank">Live Demo</a> | <a href="https://github.com/arpityadav626" target="_blank">GitHub</a> ]</span>
+                        <span class="project-links">[ <a href="https://arpit-fun.web.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> | <a href="https://github.com/arpityadav626" target="_blank" rel="noopener noreferrer">GitHub</a> ]</span>
                     </div>
                     <div class="project-tech">React 19, TypeScript, Three.js, Tailwind CSS</div>
                 </div>
@@ -618,7 +189,7 @@
                 <div class="project-head">
                     <div class="project-name-wrap">
                         Monolith Villa (monolith-villa.vercel.app) — Bespoke 3D ArchViz
-                        <span class="project-links">[ <a href="https://monolith-villa.vercel.app/" target="_blank">Live Demo</a> ]</span>
+                        <span class="project-links">[ <a href="https://monolith-villa.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> ]</span>
                     </div>
                     <div class="project-tech">Three.js, WebGL PBR, OrbitControls, Web Audio API, Vercel</div>
                 </div>
@@ -649,9 +220,9 @@
         <section class="section">
             <h2 class="section-title">Honors &amp; Achievements</h2>
             <ul class="honors-list">
-                <li><strong>Smart India Hackathon (SIH) Participant:</strong> Shortlisted to engineer hardware-integrated IoT safety devices under competitive nationwide evaluation.</li>
+                <li><strong>Smart India Hackathon (SIH) 2026, Internal Hackathon:</strong> Took part with Team Smart Rider at Axis Institute, working on an ESP32 helmet and ignition-interlock prototype.</li>
                 <li><strong>Continuous Problem Solving &amp; DSA:</strong> Active algorithmic problem solver across LeetCode &amp; GeeksforGeeks, focusing on core data structures, graph traversals, and dynamic programming.</li>
-                <li><strong>Production Deployment:</strong> Architected, built, and deployed live web platforms (<a href="https://arpit-fun.web.app/" target="_blank">arpit-fun.web.app</a>, <a href="https://arpity.me" target="_blank">arpity.me</a>) serving real users with custom DNS routing and automated CI/CD.</li>
+                <li><strong>Production Deployment:</strong> Architected, built, and deployed live web platforms (<a href="https://arpit-fun.web.app/" target="_blank" rel="noopener noreferrer">arpit-fun.web.app</a>, <a href="https://arpity.me" target="_blank" rel="noopener noreferrer">arpity.me</a>) serving real users with custom DNS routing and automated CI/CD.</li>
             </ul>
         </section>
 

@@ -7,6 +7,7 @@ service-account*.json
 
 # Backups and Local artifacts
 _vault_backup/
+SECURITY_REPORT.md
 
 # Firebase & OS
 .firebase/

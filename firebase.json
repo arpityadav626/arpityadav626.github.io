@@ -13,6 +13,7 @@
       "**/*.pptx",
       "**/*.ino",
       "**/*.md",
+      "**/*.gs",
       "_vault_backup/**",
       "snapshots/**",
       "scratch/**",
@@ -30,8 +31,22 @@
         "headers": [
           { "key": "X-Content-Type-Options", "value": "nosniff" },
           { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-          { "key": "X-XSS-Protection", "value": "1; mode=block" },
+          { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+          { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io/f/moevgzjw; form-action https://formspree.io/f/moevgzjw; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com/embed/; require-trusted-types-for 'script'; trusted-types 'none'; frame-ancestors 'none'" }
+        ]
+      },
+      {
+        "source": "/index.html",
+        "headers": [
+          { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io/f/moevgzjw; form-action https://formspree.io/f/moevgzjw; manifest-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com/embed/; require-trusted-types-for 'script'; trusted-types 'none'; frame-ancestors 'none'" }
         ]
       },
       {
@@ -43,7 +58,7 @@
           { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, max-age=0" },
           { "key": "Pragma", "value": "no-cache" },
           { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-          { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none';" }
+          { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/10.7.1/; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none';" }
         ]
       }
     ]
