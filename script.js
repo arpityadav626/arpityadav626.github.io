@@ -1092,6 +1092,7 @@
             const frame = $('iframe', old); // stops the video
             if (frame) { frame.parentElement.classList.remove('playing'); frame.remove(); }
             old.close();
+            old.classList.remove('following');
         }
         root.classList.toggle('locked', Boolean(next));
         if (next) { next.showModal(); next.scrollTop = 0; $('h2', next).focus({ preventScroll: true }); }
@@ -1119,7 +1120,7 @@
     function show(id) {
         if (open && open.id === id) return;
         const print = printOf(id);
-        if (open) { swap(id); if (wire.isLive()) wire.showPrint(print, false); return; }
+        if (open) { cases.get(id).classList.add('following'); swap(id); if (wire.isLive()) wire.showPrint(print, false); return; }
         morph($('.photo', print), $('.case-media', cases.get(id)), () => swap(id));
     }
     function hide() {

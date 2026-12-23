@@ -99,7 +99,8 @@ nav a, .contact-links a, .facts a, .case-links a, .site-footer a {
 .wire { display: none; }
 .intro { padding: 160px var(--edge) 80px; }
 h1 { font-size: clamp(56px, 12vw, 200px); font-weight: 800; line-height: 1; letter-spacing: -0.045em; }
-.intro p { margin-top: 24px; max-width: 24em; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.45; color: var(--soft); }
+.intro p { margin-top: 24px; max-width: 34em; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.45; color: var(--soft); }
+.intro strong { font-weight: 700; color: var(--ink); }
 .prints { display: grid; gap: 80px; padding: 0 var(--edge); }
 .photo { position: relative; display: block; overflow: hidden; background: var(--subtle); border-radius: 4px; }
 .photo img { width: 100%; }
@@ -312,9 +313,9 @@ h1 { font-size: clamp(56px, 12vw, 200px); font-weight: 800; line-height: 1; lett
     background: var(--canvas); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
 }
 .case::backdrop { background: var(--canvas); }
-.case[open] { animation: arrive 0.6s var(--out); }
+.case.following[open] { animation: arrive 0.6s var(--out); }
 @keyframes arrive { from { transform: translateX(100%); } }
-.morphing .case[open] { animation: none; }
+.morphing .case.following[open] { animation: none; }
 .case-bar {
     position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
     height: 64px; padding: 0 var(--edge); background: var(--canvas); font: 400 14px/1 var(--mono);
